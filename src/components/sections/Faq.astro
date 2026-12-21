@@ -1,0 +1,31 @@
+---
+/** FAQ: native exclusive accordion (<details name>), first item open as designed. No JS needed. */
+import Icon from '../ui/Icon.astro';
+import { faq } from '../../data/home';
+---
+<section id="faq" class="faq on-dark section" aria-labelledby="faq-title">
+  <div class="container">
+    <h2 id="faq-title" class="t-h2 faq__title">{faq.title}</h2>
+    <div class="faq__list">
+      {faq.items.map((item, i) => (
+        <details name="faq" open={i === 0} class="faq__item">
+          <summary><h3 class="faq__q">{item.q}</h3><Icon name="plus" size={24} class="faq__icon" /></summary>
+          <p class="faq__a">{item.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq__title { text-align: center; }
+  .faq__list { margin-top: clamp(28px, 4vw, 56px); }
+  .faq__item { border-bottom: 1px solid var(--c-line-dark); }
+  .faq__item summary { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; padding: 18px 0; cursor: pointer; list-style: none; }
+  .faq__item summary::-webkit-details-marker { display: none; }
+  .faq__item summary:hover .faq__q { color: #cfd9ff; }
+  .faq__q { font-size: clamp(16px, 1.55vw, 20px); font-weight: 600; line-height: 1.35; transition: color var(--dur) var(--ease); }
+  .faq__item :global(.faq__icon) { flex: none; margin-top: 2px; transition: transform var(--dur) var(--ease); }
+  .faq__item[open] :global(.faq__icon) { transform: rotate(45deg); }
+  .faq__a { padding-bottom: 20px; font-size: 13.5px; line-height: 1.55; color: var(--c-text-muted); max-width: 62em; margin-top: -6px; }
+</style>

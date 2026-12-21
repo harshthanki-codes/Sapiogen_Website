@@ -1,0 +1,44 @@
+---
+/**
+ * Pill button / link. Renders <a> when href is given, otherwise <button>.
+ * Variants from the design: light (white pill), dark (black pill), outline (dark ghost), link (blue text).
+ */
+import Icon from './Icon.astro';
+interface Props {
+  href?: string;
+  variant?: 'light' | 'dark' | 'outline' | 'link';
+  size?: 'sm' | 'md' | 'lg';
+  arrow?: 'right' | 'up-right' | 'none';
+  class?: string;
+  [key: string]: unknown;
+}
+const { href, variant = 'light', size = 'md', arrow = 'right', class: className, ...rest } = Astro.props;
+const Tag = href ? 'a' : 'button';
+const iconName = arrow === 'up-right' ? 'arrow-up-right' : 'arrow-right';
+---
+<Tag href={href} type={href ? undefined : 'button'} class:list={['btn', `btn--${variant}`, `btn--${size}`, className]} {...rest}>
+  <span><slot /></span>
+  {arrow !== 'none' && <Icon name={iconName} size="1em" class="btn__icon" />}
+</Tag>
+
+<style>
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.35em;
+    border-radius: var(--r-pill); font-weight: 600; line-height: 1.2; white-space: nowrap;
+    transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease), transform var(--dur) var(--ease), border-color var(--dur) var(--ease);
+    min-height: 44px;
+  }
+  .btn--sm { font-size: 13px; padding: 0.7em 1.15em; min-height: 38px; }
+  .btn--md { font-size: 14px; padding: 0.85em 1.4em; }
+  .btn--lg { font-size: var(--fs-btn); font-weight: var(--fw-btn); padding: 0.9em 1.75em; min-height: 52px; }
+  .btn :global(.btn__icon) { flex: none; stroke-width: 2.25; transition: transform var(--dur) var(--ease); }
+  .btn:hover :global(.btn__icon) { transform: translateX(2px); }
+  .btn--light { background: var(--c-white); color: var(--c-ink-text); }
+  .btn--light:hover { background: #e9edf7; }
+  .btn--dark { background: #0a0a0a; color: var(--c-white); }
+  .btn--dark:hover { background: #2a2a2e; }
+  .btn--outline { background: rgba(255,255,255,0.04); color: var(--c-white); border: 1px solid var(--c-line-dark); }
+  .btn--outline:hover { background: rgba(255,255,255,0.12); }
+  .btn--link { min-height: 36px; padding: 4px 0; color: var(--c-blue); font-weight: 700; font-size: 14px; }
+  .btn--link:hover { text-decoration: underline; text-underline-offset: 3px; }
+</style>

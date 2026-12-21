@@ -1,0 +1,23 @@
+---
+/**
+ * Inline SVG icon. Sources: Lucide (ISC), Simple Icons (CC0), flag-icons (MIT),
+ * copied into src/icons so the site ships zero icon-library code.
+ */
+interface Props {
+  name: string;
+  set?: 'ui' | 'brand' | 'flag';
+  size?: number | string;
+  class?: string;
+  label?: string;
+}
+const { name, set = 'ui', size = 20, class: className, label } = Astro.props;
+import { ICONS } from '../../lib/icons';
+const raw = ICONS[`${set}/${name}`];
+if (!raw) throw new Error(`Icon not found: ${set}/${name}`);
+const a11y = label ? `role="img" aria-label="${label}"` : 'aria-hidden="true" focusable="false"';
+const svg = raw
+  .replace(/<title>.*?<\/title>/, '')
+  .replace(/\s(width|height|class|role)="[^"]*"/g, '')
+  .replace('<svg', `<svg ${a11y} width="${size}" height="${size}" class="icon ${className ?? ''}"${set === 'brand' ? ' fill="currentColor"' : ''}`);
+---
+<Fragment set:html={svg} />

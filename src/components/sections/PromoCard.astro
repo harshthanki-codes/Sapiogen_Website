@@ -1,0 +1,55 @@
+---
+/** Rounded dark promo card with artwork (sections "AI expert consultation" and "Growth consultation"). */
+import Button from '../ui/Button.astro';
+import Media from '../ui/Media.astro';
+import { CONTACT_HREF } from '../../data/site';
+interface Props {
+  id: string;
+  title: string[];
+  text: string;
+  points?: string[];
+  meta?: string;
+  cta: string;
+  image: string;
+  thin?: boolean;
+  /** Landmark name when the heading text repeats elsewhere on the page. */
+  label?: string;
+}
+const { id, title, text, points, meta, cta, image, thin = false, label } = Astro.props;
+---
+<section class="promo on-dark" aria-labelledby={label ? undefined : `${id}-title`} aria-label={label}>
+  <div class="container">
+    <div class:list={['promo__card', { 'promo__card--thin': thin }]}>
+      <Media name={image} alt="" class="promo__art" tone="blue" widths={[640, 1000, 1400]} sizes="(min-width: 834px) 90vw, 100vw" />
+      <div class="promo__copy">
+        <h2 id={`${id}-title`} class:list={['promo__title', { 'promo__title--thin': thin }]}>{title.map((l, i) => <>{l}{i < title.length - 1 && <br />}</>)}</h2>
+        <p class="promo__text">{text}</p>
+        {points && <ul class="checks promo__points">{points.map((p) => <li>{p}</li>)}</ul>}
+        {meta && <p class="promo__meta">{meta}</p>}
+        <Button href={CONTACT_HREF} variant="light" size="sm">{cta}</Button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .promo { padding-block: clamp(56px, 8vw, 108px); }
+  @media (min-width: 1024px) {
+    .promo { min-height: 92dvh; display: flex; align-items: center; }
+  }
+  .promo__card { position: relative; isolation: isolate; overflow: hidden; border-radius: var(--r-md); border: 1px solid rgba(80,120,255,.25); min-height: clamp(400px, 46vw, 500px); display: flex; align-items: center; background: #030817; }
+  .promo__card--thin { min-height: clamp(360px, 34vw, 440px); }
+  .promo__card :global(.promo__art) { position: absolute; inset: 0; z-index: -1; object-position: right center; }
+  .promo__card::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(2,6,20,.85) 0%, rgba(2,6,20,.55) 45%, transparent 70%); }
+  .promo__copy { padding: clamp(24px, 3.8vw, 42px); display: grid; gap: 14px; justify-items: start; max-width: 600px; }
+  .promo__title { font-size: clamp(26px, 3.3vw, 38.4px); line-height: 1.22; font-weight: 700; letter-spacing: -0.01em; }
+  .promo__title--thin { font-weight: 500; }
+  .promo__text { font-size: clamp(14px, 1.15vw, 15.8px); color: rgba(255,255,255,.88); max-width: 34em; }
+  .promo__points { font-size: clamp(13px, 1.1vw, 15px); gap: 6px; }
+  .promo__meta { font-size: clamp(13px, 1.1vw, 15px); color: rgba(255,255,255,.85); }
+  .promo__copy :global(.btn) { margin-top: 6px; }
+  @media (max-width: 599px) {
+    .promo__card { align-items: flex-end; min-height: 520px; }
+    .promo__card::after { background: linear-gradient(0deg, rgba(2,6,20,.92) 35%, rgba(2,6,20,.35) 75%, transparent); }
+  }
+</style>

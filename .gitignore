@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+!.env.example
+.DS_Store
+.vercel
+qa/screens/
+qa/lh-*.json
+qa/capture/*.jpg
+qa/capture/plan.json

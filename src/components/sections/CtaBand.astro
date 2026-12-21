@@ -1,0 +1,26 @@
+---
+import Button from '../ui/Button.astro';
+import Media from '../ui/Media.astro';
+import { ctaBand } from '../../data/home';
+import { CONTACT_HREF } from '../../data/site';
+---
+<section class="ctab" aria-labelledby="ctab-title">
+  <Media name="cta-curtain" alt="" tone="blue" class="ctab__bg" widths={[640, 1000, 1366, 1920]} sizes="100vw" />
+  <div class="container ctab__copy">
+    <h2 id="ctab-title" class="ctab__title">{ctaBand.title.map((l, i) => <>{l}{i < ctaBand.title.length - 1 && ' '}</>)}</h2>
+    <p class="ctab__text">{ctaBand.text}</p>
+    <Button href={CONTACT_HREF} variant="light" size="sm">{ctaBand.cta}</Button>
+  </div>
+</section>
+
+<style>
+  .ctab { position: relative; isolation: isolate; color: #fff; text-align: center; padding-block: clamp(56px, 7.5vw, 104px); overflow: hidden; background: #021133; }
+  .ctab :global(.ctab__bg) { position: absolute; inset: 0; z-index: -1; }
+  /* Overlay keeps white copy at WCAG AA contrast over the brightest columns. */
+  .ctab::before { content: ''; position: absolute; inset: 0; z-index: -1; background: radial-gradient(60% 70% at 50% 50%, rgba(2, 14, 52, 0.68), rgba(2, 14, 52, 0.34)); }
+  .ctab__copy { display: grid; justify-items: center; gap: 16px; }
+  .ctab__title { font-size: clamp(30px, 3.6vw, 48px); line-height: 1.12; font-weight: 600; max-width: 14em; }
+  .ctab__text { font-size: clamp(14px, 1.15vw, 15.8px); max-width: 38em; color: rgba(255,255,255,.92); }
+  .ctab__copy :global(.btn) { margin-top: 10px; }
+  @media (min-width: 1100px) { .ctab__title { max-width: 13em; } }
+</style>

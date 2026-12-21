@@ -1,0 +1,57 @@
+---
+/** Security, governance and compliance: banner art, heading, 3 image cards
+ *  (desktop: horizontal snap-scroller bleeding past the container; tablet: text|image rows; mobile: stacked). */
+import Media from '../ui/Media.astro';
+import { security } from '../../data/home';
+---
+<section class="sec on-dark" aria-labelledby="sec-title">
+  <div class="sec__banner"><Media name="security-radar" alt="" tone="blue" widths={[640, 1000, 1400]} sizes="(min-width: 1100px) 1000px, 100vw" /></div>
+  <div class="container">
+    <h2 id="sec-title" class="t-h2 sec__title">{security.title}</h2>
+  </div>
+  <div class="sec__track" tabindex="0" role="region" aria-label="Security commitments (scrollable)">
+    <ul role="list" class="sec__list">
+      {security.items.map((c) => (
+        <li class="sec-card">
+          <div class="sec-card__copy">
+            <h3 class="sec-card__title">{c.title}</h3>
+            <p>{c.text}</p>
+          </div>
+          <div class="sec-card__img"><Media name={c.image} alt="" tone={c.image === 'security-review' ? 'blue' : 'red'} widths={[400, 700]} sizes="(min-width: 1100px) 34vw, 100vw" /></div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<script>
+  // Desktop: start the bleed-scroller centred, so the middle card is in view and the
+  // outer cards are cropped at both edges — matching the Figma frame.
+  const centre = () => document.querySelectorAll<HTMLElement>('.sec__track').forEach((t) => {
+    if (t.scrollWidth > t.clientWidth) t.scrollLeft = (t.scrollWidth - t.clientWidth) / 2;
+  });
+  centre();
+</script>
+
+<style>
+  .sec { padding-top: clamp(48px, 6vw, 88px); padding-bottom: var(--section-y); background: radial-gradient(80% 50% at 50% 0%, #061a5c 0%, #000 70%); }
+  .sec__banner { max-width: 1000px; margin-inline: auto; aspect-ratio: 2.2 / 1; mask-image: linear-gradient(180deg, #000 70%, transparent); }
+  .sec__title { text-align: center; max-width: 22ch; margin: -2% auto clamp(28px, 4vw, 56px); position: relative; }
+  .sec__list { list-style: none; display: grid; gap: 14px; padding-inline: var(--gutter); max-width: var(--container-max); margin-inline: auto; }
+  .sec-card { background: #1c1c1e; border: 1px solid var(--c-line-dark); border-radius: var(--r-md); overflow: hidden; display: grid; }
+  .sec-card__copy { padding: clamp(18px, 2vw, 24px); display: grid; gap: 10px; align-content: start; }
+  .sec-card__title { font-size: clamp(18px, 1.7vw, 22px); line-height: 1.3; font-weight: 600; }
+  .sec-card__copy p { font-size: 14px; color: var(--c-text-muted); }
+  .sec-card__img { aspect-ratio: 16 / 10; }
+  @media (min-width: 600px) and (max-width: 1099px) {
+    .sec-card { grid-template-columns: 1fr 1fr; align-items: center; }
+    .sec-card__img { aspect-ratio: 4 / 3; }
+  }
+  @media (min-width: 1100px) {
+    .sec__track { overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+    .sec__track::-webkit-scrollbar { display: none; }
+    .sec__list { display: flex; gap: 22px; max-width: none; width: max-content; padding-inline: var(--gutter); }
+    .sec-card { width: clamp(420px, 37vw, 505px); scroll-snap-align: center; grid-template-rows: 230px auto; }
+    .sec-card__img { aspect-ratio: auto; height: 100%; }
+  }
+</style>

@@ -1,0 +1,57 @@
+---
+import Header from '../layout/Header.astro';
+import Button from '../ui/Button.astro';
+import Media from '../ui/Media.astro';
+import BrandLogo from '../ui/BrandLogo.astro';
+import { hero } from '../../data/home';
+import { CONTACT_HREF } from '../../data/site';
+---
+<section class="hero" aria-labelledby="hero-title">
+  <Media name="hero" alt="" eager class="hero__bg" sizes="100vw" widths={[640, 960, 1366, 1920, 2560]} tone="blue" />
+  <div class="hero__shade" aria-hidden="true"></div>
+  <Header />
+  <div class="container hero__body">
+    <div class="hero__copy">
+      <h1 id="hero-title" class="t-hero">{hero.title}</h1>
+      <p class="t-lead hero__intro">{hero.intro}</p>
+      <Button href={CONTACT_HREF} size="lg" variant="light">{hero.cta}</Button>
+    </div>
+    <div class="hero__partners">
+      <p class="t-eyebrow">{hero.partnersLabel}</p>
+      <div class="hero__logos">
+        <BrandLogo id="openai-wordmark" name="OpenAI" height={20} />
+        <BrandLogo id="anthropic-wordmark" name="Anthropic" height={20} />
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero { position: relative; isolation: isolate; color: #fff; min-height: 100dvh; display: flex; align-items: flex-end; overflow: hidden; background: #050913; }
+  .hero :global(.hero__bg) { position: absolute; inset: 0; z-index: -2; object-fit: cover; object-position: 68% 35%; }
+  .hero__shade { position: absolute; inset: 0; z-index: -1;
+    background:
+      linear-gradient(180deg, rgba(3,6,14,.62) 0%, rgba(3,6,14,.08) 28%, rgba(3,6,14,.18) 65%, rgba(3,6,14,.72) 100%),
+      linear-gradient(90deg, rgba(3,6,14,.92) 0%, rgba(3,6,14,.78) 40%, rgba(3,6,14,.32) 68%, rgba(3,6,14,.08) 100%); }
+  .hero__body { position: relative; display: grid; gap: 28px; padding-top: calc(var(--header-h) + 48px); padding-bottom: clamp(44px, 6vw, 80px); width: 100%; }
+  .hero__copy { display: grid; gap: clamp(18px, 2vw, 24px); justify-items: start; max-width: 660px; }
+  .hero__copy h1 { max-width: 17ch; letter-spacing: -0.025em; text-wrap: balance; }
+  @media (min-width: 834px) { .hero__copy h1 { max-width: 18ch; } }
+  @media (min-width: 1100px) { .hero__copy { max-width: 680px; } }
+  .hero__intro { max-width: 44ch; color: rgba(255,255,255,.86); }
+  .hero__copy :global(.btn) { margin-top: 6px; }
+  .hero__partners { display: grid; gap: 10px; }
+  .hero__partners .t-eyebrow { letter-spacing: 0.06em; color: rgba(255,255,255,.72); }
+  .hero__logos { display: flex; gap: 20px; align-items: center; color: #fff; }
+  @media (max-width: 833px) {
+    .hero :global(.hero__bg) { object-position: 66% center; }
+    .hero__shade {
+      background:
+        linear-gradient(180deg, rgba(3,6,14,.72) 0%, rgba(3,6,14,.35) 36%, rgba(3,6,14,.84) 76%, rgba(3,6,14,.94) 100%);
+    }
+  }
+  @media (min-width: 834px) {
+    .hero__body { grid-template-columns: 1fr auto; align-items: end; gap: 40px; }
+    .hero__partners { justify-items: end; padding-bottom: 6px; }
+  }
+</style>

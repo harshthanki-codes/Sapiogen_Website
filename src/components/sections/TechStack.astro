@@ -1,0 +1,68 @@
+---
+/** Technology stack: category tabs; each tab holds an exclusive accordion of groups (native <details name>). */
+import Icon from '../ui/Icon.astro';
+import { techStack } from '../../data/home';
+---
+<section id="technology" class="tech section" aria-labelledby="tech-title">
+  <div class="container">
+    <h2 id="tech-title" class="t-h2 tech__title">{techStack.title}</h2>
+    <div data-tabs>
+      <div class="tech__tabs" role="tablist" aria-label="Technology categories">
+        {techStack.tabs.map((t, i) => (
+          <button role="tab" id={`tech-tab-${t.id}`} aria-controls={`tech-panel-${t.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} class="tech__tab">{t.label}</button>
+        ))}
+      </div>
+      {techStack.tabs.map((t, i) => (
+        <div role="tabpanel" id={`tech-panel-${t.id}`} aria-labelledby={`tech-tab-${t.id}`} hidden={i !== 0} class="tech__panel">
+          <div class="tech__lead">
+            <h3 class="tech__lead-title">{techStack.leadTitle}</h3>
+            <p>{techStack.leadText}</p>
+          </div>
+          <div class="tech__groups">
+            {t.groups.map((g, gi) => (
+              <details name={`tech-${t.id}`} open={gi === 0} class="tech__group">
+                <summary>
+                  <span class="tech__idx">[{gi + 1}]</span>
+                  <span class="tech__gtitle">{g.title}</span>
+                  <Icon name="plus" size={16} class="tech__plus" />
+                  <Icon name="minus" size={16} class="tech__minus" />
+                </summary>
+                <ul role="list" class="tech__tags">{g.tags.map((tag) => <li>{tag}</li>)}</ul>
+              </details>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initAllTabs } from '../../scripts/tabs';
+  initAllTabs();
+</script>
+
+<style>
+  .tech { background: var(--g-tech); color: #fff; }
+  .tech__title { text-align: center; max-width: 24ch; margin-inline: auto; }
+  .tech__tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 10px; margin: clamp(24px, 3vw, 40px) auto clamp(32px, 4.4vw, 64px); }
+  .tech__tab { background: #fff; color: #111; border-radius: var(--r-xs); padding: 8px 14px; font-size: clamp(13px, 1.25vw, 17px); font-weight: 500; min-height: 40px; box-shadow: 0 1px 0 #0001; transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease); }
+  .tech__tab:hover { background: #eef2ff; }
+  .tech__tab[aria-selected='true'] { background: #111; color: #fff; }
+  .tech__panel { display: grid; gap: 28px; }
+  .tech__lead { display: grid; gap: 14px; }
+  .tech__lead-title { font-size: clamp(26px, 2.9vw, 38px); line-height: 1.2; font-weight: 600; max-width: 16ch; }
+  .tech__lead p { font-size: clamp(14px, 1.25vw, 16px); color: rgba(255,255,255,.88); max-width: 30em; }
+  .tech__group { border-top: 1px solid rgba(255,255,255,.55); }
+  .tech__group:last-child { border-bottom: 1px solid rgba(255,255,255,.55); }
+  .tech__group summary { display: flex; align-items: center; gap: 10px; padding: 14px 0; cursor: pointer; list-style: none; font-size: clamp(16px, 1.55vw, 20px); min-height: 48px; }
+  .tech__group summary::-webkit-details-marker { display: none; }
+  .tech__idx { font-size: 0.75em; letter-spacing: 0.1em; opacity: 0.9; }
+  .tech__gtitle { flex: 1; }
+  .tech__group :global(.tech__minus) { display: none; }
+  .tech__group[open] :global(.tech__minus) { display: block; }
+  .tech__group[open] :global(.tech__plus) { display: none; }
+  .tech__tags { display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: 16px; }
+  .tech__tags li { background: #fff; color: #111; border-radius: var(--r-xs); padding: 6px 10px; font-size: 14px; font-weight: 500; }
+  @media (min-width: 834px) { .tech__panel { grid-template-columns: 1fr 1fr; gap: 40px; } }
+</style>

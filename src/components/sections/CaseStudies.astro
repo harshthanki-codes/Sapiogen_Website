@@ -1,0 +1,95 @@
+---
+/** "Real AI / case studies": company tabs drive a fan carousel.
+ *  ≥1100px: centre card + rotated side previews. 834–1099: featured + 2-up. <834: stacked. */
+import Button from '../ui/Button.astro';
+import Media from '../ui/Media.astro';
+import BrandLogo from '../ui/BrandLogo.astro';
+import { caseStudies } from '../../data/home';
+import { CONTACT_HREF } from '../../data/site';
+import { fanPos } from '../../lib/fan';
+const items = caseStudies.items;
+// DOM order for the fan so that Cynix's neighbours are Hilson (left) and Jintech (right), as designed.
+const fanOrder = ['wephix', 'loggas', 'avaaz', 'hilson', 'cynix', 'jintech'];
+const ordered = fanOrder.map((id) => items.find((c) => c.id === id)!);
+const start = fanOrder.indexOf('cynix');
+---
+<section id="case-studies" class="cs on-dark section" aria-labelledby="cs-title">
+  <div class="container">
+    <h2 id="cs-title" class="t-h2 cs__title">{caseStudies.title}</h2>
+    <div data-tabs data-tabs-shared>
+      <div class="cs__tabs" role="tablist" aria-label="Case studies">
+        {items.map((c, i) => (
+          <button role="tab" id={`cs-tab-${c.id}`} aria-controls="cs-stage" aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} class="cs__tab">{c.tab}</button>
+        ))}
+      </div>
+      <div id="cs-stage" class="cs__stage" role="tabpanel" aria-label="Selected case study" data-fan data-start={start}>
+        {ordered.map((c, i) => (
+          <article class:list={['cs-card', `cs-card--${c.tone}`]} data-pos={fanPos(i, start, ordered.length)} data-fan-item data-tab-index={items.indexOf(c)} aria-labelledby={`cs-${c.id}-name`}>
+            <header class="cs-card__head">
+              <BrandLogo id={c.logo} name={c.name} height={36} class="cs-card__logo" decorative />
+              <div>
+                <h3 id={`cs-${c.id}-name`} class="cs-card__name">{c.name}</h3>
+                {c.sector && <p class="cs-card__sector">{c.sector}</p>}
+              </div>
+            </header>
+            {c.paragraphs.map((p) => <p class="cs-card__p">{p}</p>)}
+            {c.stats.length > 0 && (
+              <dl class="cs-card__stats">
+                {c.stats.map((s) => <div><dt>{s.value}</dt><dd>{s.label}</dd></div>)}
+              </dl>
+            )}
+            {c.image && <div class="cs-card__img"><Media name={c.image} alt="" tone="dark" widths={[400, 700]} sizes="(min-width: 834px) 30vw, 90vw" /></div>}
+            <Button href={CONTACT_HREF} variant="dark" size="sm" class="cs-card__cta">{c.cta}</Button>
+          </article>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initAllTabs } from '../../scripts/tabs';
+  import { initAllFans } from '../../scripts/fan';
+  initAllTabs();
+  initAllFans();
+</script>
+
+<style>
+  .cs { overflow-x: clip; }
+  .cs__title { text-align: center; }
+  .cs__tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: clamp(20px, 2.6vw, 32px) auto clamp(24px, 4vw, 56px); max-width: 720px; }
+  .cs__tab { font-size: 14px; font-weight: 500; padding: 8px 12px; border-radius: var(--r-xs); background: #1c1c1e; color: #fff; min-height: 38px; transition: background-color var(--dur) var(--ease); }
+  .cs__tab:hover { background: #2c2c2e; }
+  .cs__tab[aria-selected='true'] { background: #fff; color: #000; }
+  .cs__stage { display: grid; gap: 16px; }
+  .cs-card { border-radius: var(--r-md); color: var(--c-ink-text); padding: clamp(16px, 2vw, 22px); display: grid; gap: 14px; align-content: start; }
+  .cs-card--cream { background: var(--c-cream); }
+  .cs-card--mint { background: var(--c-mint); }
+  .cs-card--aqua { background: var(--c-aqua); }
+  .cs-card[data-pos='hidden'] { display: none; }
+  .cs-card[data-pos='0'] { order: -1; }
+  .cs-card__head { display: flex; gap: 12px; align-items: center; }
+  .cs-card :global(.cs-card__logo) { padding-right: 12px; border-right: 1px solid #0002; }
+  .cs-card__name { font-size: clamp(18px, 1.8vw, 22px); font-weight: 600; line-height: 1.2; }
+  .cs-card__sector { font-size: 12.5px; color: var(--c-ink-muted); }
+  .cs-card__p { font-size: var(--fs-body); line-height: 1.45; }
+  .cs-card__stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .cs-card__stats dt { font-size: clamp(20px, 2.2vw, 26px); font-weight: 600; letter-spacing: -0.01em; }
+  .cs-card__stats dd { margin: 0; font-size: 12.5px; color: #333; }
+  .cs-card__img { border-radius: var(--r-sm); overflow: hidden; aspect-ratio: 16 / 7; }
+  .cs-card :global(.cs-card__cta) { justify-self: start; }
+  @media (min-width: 834px) {
+    .cs__stage { grid-template-columns: 1fr 1fr; }
+    .cs-card[data-pos='0'] { grid-column: 1 / -1; }
+  }
+  @media (min-width: 1100px) {
+    .cs__stage { display: block; position: relative; height: 740px; perspective: 1600px; }
+    .cs-card { position: absolute; top: 0; left: 50%; width: clamp(340px, 29vw, 400px); transition: transform 520ms var(--ease), opacity 520ms var(--ease); box-shadow: 0 30px 60px rgba(0,0,0,.45); }
+    .cs-card[data-pos='0'] { transform: translateX(-50%); z-index: 2; }
+    .cs-card[data-pos='-1'] { transform: translateX(calc(-50% - clamp(360px, 31vw, 440px))) translateY(40px) rotate(-10deg); z-index: 1; }
+    .cs-card[data-pos='1'] { transform: translateX(calc(-50% + clamp(360px, 31vw, 440px))) translateY(40px) rotate(10deg); z-index: 1; }
+    .cs-card[data-pos='hidden'] { display: grid; opacity: 0; transform: translateX(-50%) scale(.9); pointer-events: none; }
+    .cs-card__img { aspect-ratio: 16 / 7.4; }
+  }
+  @media (min-width: 1100px) and (prefers-reduced-motion: reduce) { .cs-card { transition: none; } }
+</style>

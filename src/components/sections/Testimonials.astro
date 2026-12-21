@@ -1,0 +1,73 @@
+---
+/** Testimonials: fan carousel (desktop), 3-up (tablet), single card + arrows (mobile). */
+import Icon from '../ui/Icon.astro';
+import Media from '../ui/Media.astro';
+import { testimonials } from '../../data/home';
+import { fanPos } from '../../lib/fan';
+const n = testimonials.items.length;
+---
+<section class="tst section" aria-labelledby="tst-title" aria-roledescription="carousel">
+  <div class="container">
+    <h2 id="tst-title" class="t-h2 tst__title">{testimonials.title}</h2>
+    <div class="tst__fan" data-fan data-start="1" data-preview-query="(min-width: 1100px)">
+      <div class="tst__stage">
+        {testimonials.items.map((t, i) => (
+          <div class="tst-card" data-pos={fanPos(i, 1, n)} data-fan-item role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${n}`}>
+            <figure>
+              <div class="tst-card__avatar"><Media name="testimonial-avatar" alt="" tone="light" widths={[120]} sizes="56px" /></div>
+              <figcaption>
+                <p class="tst-card__name">{t.name} {t.role}</p>
+                <p class="tst-card__detail">{t.detail}</p>
+                <p class="tst-card__rating"><span aria-hidden="true">★★★★★ {t.rating}.0</span><span class="sr-only">Rated {t.rating} out of 5</span></p>
+              </figcaption>
+              <blockquote><p>{t.quote}</p></blockquote>
+            </figure>
+          </div>
+        ))}
+      </div>
+      <div class="tst__nav">
+        <button class="tst__arrow" aria-label="Previous testimonial" data-fan-prev><Icon name="arrow-left" size={18} /></button>
+        <p class="sr-only" aria-live="polite" data-fan-status></p>
+        <button class="tst__arrow tst__arrow--next" aria-label="Next testimonial" data-fan-next><Icon name="arrow-right" size={18} /></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initAllFans } from '../../scripts/fan';
+  initAllFans();
+</script>
+
+<style>
+  .tst { background: radial-gradient(60% 45% at 50% 0%, #0a2a8f 0%, #020a2a 45%, #000 85%); color: #fff; }
+  .tst__title { text-align: center; }
+  .tst__stage { display: grid; gap: 14px; margin-top: clamp(28px, 4vw, 64px); }
+  .tst-card { background: var(--c-cream); color: #111; border-radius: var(--r-sm); padding: 20px 18px 26px; text-align: center; }
+  .tst-card[data-pos='hidden'], .tst-card[data-pos='-1'], .tst-card[data-pos='1'] { display: none; }
+  .tst-card figure { display: grid; gap: 10px; justify-items: center; }
+  .tst-card__avatar { width: 52px; height: 52px; border-radius: 50%; overflow: hidden; }
+  .tst-card__avatar :global(.media) { min-height: 0; }
+  .tst-card__name { font-weight: 600; font-size: 17px; }
+  .tst-card__detail { font-size: 13px; color: var(--c-ink-muted); margin-top: 6px; }
+  .tst-card__rating { color: var(--c-star); font-size: 14px; margin-top: 8px; letter-spacing: 1px; }
+  .tst-card blockquote { font-size: 13.5px; line-height: 1.5; }
+  .tst__nav { display: flex; justify-content: center; gap: 22px; margin-top: 24px; }
+  .tst__arrow { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: #15161a; border: 1px solid #ffffff22; color: #fff; transition: background-color var(--dur) var(--ease); }
+  .tst__arrow--next { background: #fff; color: #111; }
+  .tst__arrow:hover { background: #2a2b31; }
+  .tst__arrow--next:hover { background: #dfe6ff; }
+  @media (min-width: 834px) and (max-width: 1099px) {
+    .tst__stage { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .tst-card[data-pos='-1'], .tst-card[data-pos='1'] { display: block; }
+    .tst-card[data-pos='-1'] { order: -1; }
+  }
+  @media (min-width: 1100px) {
+    .tst__stage { display: block; position: relative; height: 330px; }
+    .tst-card { position: absolute; left: 50%; top: 0; width: 290px; min-height: 300px; display: block !important; transition: transform 520ms var(--ease), opacity 520ms var(--ease); }
+    .tst-card[data-pos='0'] { transform: translateX(-50%); z-index: 2; }
+    .tst-card[data-pos='-1'] { transform: translateX(calc(-50% - 330px)) translateY(14px) rotate(-7deg); }
+    .tst-card[data-pos='1'] { transform: translateX(calc(-50% + 330px)) translateY(14px) rotate(7deg); }
+    .tst-card[data-pos='hidden'] { opacity: 0; transform: translateX(-50%) scale(.9); }
+  }
+</style>

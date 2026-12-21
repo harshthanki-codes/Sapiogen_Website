@@ -1,0 +1,26 @@
+---
+/** h2 + optional eyebrow/intro using the "Services section heading" type role. */
+interface Props {
+  title: string | string[];
+  intro?: string;
+  eyebrow?: string;
+  align?: 'left' | 'center';
+  id?: string;
+  class?: string;
+  introWidth?: string;
+}
+const { title, intro, eyebrow, align = 'left', id, class: className, introWidth = '60ch' } = Astro.props;
+const lines = Array.isArray(title) ? title : [title];
+---
+<header class:list={['sh', `sh--${align}`, className]}>
+  {eyebrow && <p class="t-eyebrow sh__eyebrow">{eyebrow}</p>}
+  <h2 class="t-h2" id={id}>{lines.map((l, i) => <>{i > 0 && <br class="sh__br" />}{l}{i < lines.length - 1 ? ' ' : ''}</>)}</h2>
+  {intro && <p class="t-lead sh__intro muted" style={`max-width:${introWidth}`}>{intro}</p>}
+</header>
+
+<style>
+  .sh { display: grid; gap: clamp(12px, 1.4vw, 20px); }
+  .sh--center { text-align: center; justify-items: center; }
+  .sh__eyebrow { opacity: 0.8; }
+  @media (max-width: 833px) { .sh__br { display: none; } }
+</style>

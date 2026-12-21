@@ -1,0 +1,27 @@
+{
+  "name": "sapiogen-ai-homepage",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Sapiogen AI responsive homepage — Astro implementation of the Figma design",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro check && astro build",
+    "build:fast": "astro build",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "engines": {
+    "node": ">=20.3"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource-variable/plus-jakarta-sans": "^5.3.1",
+    "astro": "^7.5.2"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "axe-core": "^4.14.1",
+    "typescript": "^6.0.3"
+  }
+}

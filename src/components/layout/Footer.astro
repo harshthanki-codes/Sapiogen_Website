@@ -1,0 +1,91 @@
+---
+import Icon from '../ui/Icon.astro';
+import Logo from './Logo.astro';
+import { footer } from '../../data/home';
+import { OFFICES, FOOTER_COLUMNS, LEGAL_LINKS, SOCIALS } from '../../data/site';
+---
+<footer id="contact" class="ftr" aria-labelledby="ftr-title">
+  <div class="container">
+    <div class="ftr__top">
+      <div class="ftr__intro">
+        <Logo height={30} />
+        <h2 id="ftr-title" class="ftr__title">{footer.title}</h2>
+        <p class="ftr__text">{footer.text}</p>
+      </div>
+      <p class="ftr__rating">
+        <span class="ftr__score"><span aria-hidden="true">★</span> {footer.rating.score}</span>
+        <span>{footer.rating.label}</span>
+        <span class="ftr__source">{footer.rating.source}</span>
+      </p>
+    </div>
+
+    <ul role="list" class="ftr__offices" aria-label="Offices">
+      {OFFICES.map((o) => (
+        <li class="office">
+          <Icon set="flag" name={o.flag} size={26} class="office__flag" />
+          <h3 class="office__country">{o.country}</h3>
+          <address class="office__addr">{o.address}</address>
+        </li>
+      ))}
+    </ul>
+
+    <nav class="ftr__cols" aria-label="Footer">
+      {FOOTER_COLUMNS.map((col) => (
+        <div>
+          <h3 class="ftr__col-title">{col.title}</h3>
+          <ul role="list">{col.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+        </div>
+      ))}
+    </nav>
+
+    <div class="ftr__bottom">
+      <ul role="list" class="ftr__legal">{LEGAL_LINKS.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+      <p class="ftr__copy">{footer.copyright}</p>
+      <ul role="list" class="ftr__social">
+        {SOCIALS.map((s) => (
+          <li><a href={s.href} aria-label={`Sapiogen AI on ${s.label}`} rel="noopener noreferrer" target="_blank">
+            <Icon set={s.icon === 'linkedin' ? 'ui' : 'brand'} name={s.icon} size={16} />
+          </a></li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .ftr { background: var(--g-footer); color: #fff; padding-top: clamp(56px, 7vw, 96px); padding-bottom: 28px; scroll-margin-top: 0; }
+  .ftr__top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 20px; }
+  .ftr__intro { display: grid; gap: 10px; }
+  .ftr__title { font-size: clamp(22px, 2.3vw, 30px); font-weight: 600; margin-top: 8px; }
+  .ftr__text { font-size: 14.5px; color: rgba(255,255,255,.85); }
+  .ftr__rating { background: #fff; color: #111; border-radius: var(--r-xs); padding: 8px 12px; display: grid; justify-items: center; font-size: 11px; line-height: 1.35; }
+  .ftr__score { font-size: 16px; font-weight: 700; }
+  .ftr__source { color: var(--c-blue); }
+  .ftr__offices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 32px; }
+  .office { border: 1px solid #ffffff26; border-radius: var(--r-sm); padding: 14px; display: grid; gap: 10px; align-content: start; background: #00000033; min-height: 150px; }
+  .office :global(.office__flag) { border-radius: 50%; width: 26px; height: 26px; object-fit: cover; }
+  .office__country { font-size: 14px; font-weight: 600; }
+  .office__addr { font-style: normal; font-size: 12.5px; color: rgba(255,255,255,.82); line-height: 1.45; }
+  .ftr__cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 20px; margin-top: 36px; padding-top: 36px; border-top: 1px solid #ffffff26; }
+  .ftr__col-title { font-size: clamp(16px, 1.45vw, 19px); font-weight: 600; margin-bottom: 10px; }
+  .ftr__cols ul { display: grid; gap: 4px; }
+  .ftr__cols a, .ftr__legal a { font-size: 13px; color: rgba(255,255,255,.85); display: inline-block; padding: 3px 0; }
+  .ftr__cols a:hover, .ftr__legal a:hover { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+  .ftr__bottom { margin-top: 40px; padding-top: 20px; border-top: 1px solid #ffffff26; display: grid; gap: 14px; align-items: center; }
+  .ftr__legal { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+  .ftr__copy { font-size: 12.5px; color: rgba(255,255,255,.85); }
+  .ftr__social { display: flex; gap: 10px; }
+  .ftr__social a { width: 32px; height: 32px; border-radius: 6px; background: #ffffffd9; color: #111; display: grid; place-items: center; }
+  .ftr__social a:hover { background: #fff; }
+  @media (min-width: 834px) {
+    .ftr__offices { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .ftr__cols { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .ftr__bottom { grid-template-columns: auto 1fr auto; }
+    .ftr__copy { text-align: center; }
+  }
+  @media (min-width: 1100px) {
+    .ftr__offices { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .office { min-height: 170px; }
+    .ftr__cols { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  }
+</style>

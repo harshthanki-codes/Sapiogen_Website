@@ -1,0 +1,75 @@
+---
+/** "Services / interactive service explorer" — vertical tabs (WAI-ARIA tabs pattern). */
+import Icon from '../ui/Icon.astro';
+import Button from '../ui/Button.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import { services } from '../../data/home';
+const total = String(services.items.length).padStart(2, '0');
+---
+<section id="services" class="svc on-light section" aria-labelledby="services-title">
+  <div class="container">
+    <SectionHeading id="services-title" title={services.title} intro={services.intro} class="svc__head" />
+    <div class="svc__box" data-tabs>
+      <div class="svc__list" role="tablist" aria-orientation="vertical" aria-label="AI engineering services">
+        {services.items.map((s, i) => (
+          <button role="tab" id={`svc-tab-${s.id}`} aria-controls={`svc-panel-${s.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} class="svc__tab">
+            <Icon name={s.icon} size={22} />
+            <span>{s.name}</span>
+            <Icon name="arrow-up-right" size={14} class="svc__tab-arrow" />
+          </button>
+        ))}
+      </div>
+      {services.items.map((s, i) => (
+        <div role="tabpanel" id={`svc-panel-${s.id}`} aria-labelledby={`svc-tab-${s.id}`} class="svc__panel" hidden={i !== 0} tabindex="0">
+          <div class="svc__panel-top">
+            <span class="svc__icon"><Icon name={s.icon} size={30} /></span>
+            <span class="svc__count">{String(i + 1).padStart(2, '0')}/{total}</span>
+          </div>
+          <h3 class="t-h3">{s.name}</h3>
+          <p class="svc__tagline">{s.tagline}</p>
+          <p class="t-eyebrow svc__caps-label">{services.capabilitiesLabel}</p>
+          <ul role="list" class="svc__caps">{s.capabilities.map((c) => <li>{c}</li>)}</ul>
+          <Button href="#contact" variant="link" arrow="up-right" class="svc__cta">{services.cta}</Button>
+        </div>
+      ))}
+    </div>
+    <p class="t-lead svc__foot">{services.footnote}</p>
+  </div>
+</section>
+
+<script>
+  import { initAllTabs } from '../../scripts/tabs';
+  initAllTabs();
+</script>
+
+<style>
+  .svc { padding-block: clamp(56px, 7vw, 96px); }
+  .svc :global(.svc__head h2) { max-width: 16em; }
+  .svc__box { margin-top: clamp(24px, 3vw, 40px); border: 1px solid var(--c-line-light); border-radius: var(--r-md); background: #fff; display: grid; overflow: hidden; }
+  .svc__list { background: #f7f7f7; padding: 12px; display: grid; align-content: start; }
+  .svc__tab { display: grid; grid-template-columns: 24px 1fr 14px; gap: 12px; align-items: center; text-align: left; padding: 14px 12px; font-size: clamp(14px, 1.2vw, 16px); font-weight: 500; border-bottom: 1px solid #e8e8e8; border-radius: var(--r-xs); color: var(--c-ink-text); transition: background-color var(--dur) var(--ease); min-height: 54px; }
+  .svc__tab:last-child { border-bottom: 0; }
+  .svc__tab:hover { background: #ececec; }
+  .svc__tab[aria-selected='true'] { background: var(--c-blue); color: #fff; border-color: transparent; }
+  .svc__panel { padding: clamp(20px, 2.6vw, 32px); display: grid; align-content: start; gap: 12px; }
+  .svc__panel-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px; }
+  .svc__icon { width: 56px; height: 56px; border-radius: var(--r-xs); background: var(--c-blue); color: #fff; display: grid; place-items: center; }
+  .svc__count { font-size: 15px; color: var(--c-ink-muted); }
+  .svc__tagline { color: var(--c-ink-muted); font-size: clamp(15px, 1.25vw, 17px); }
+  .svc__caps-label { font-size: 10px; color: var(--c-ink-muted); margin-top: 6px; }
+  .svc__caps { display: grid; margin-bottom: 8px; }
+  .svc__caps li { padding: 14px 0; border-top: 1px solid #e4e4e4; font-size: 15px; }
+  .svc__caps li:last-child { border-bottom: 1px solid #e4e4e4; }
+  .svc :global(.svc__cta) { justify-self: start; margin-top: 12px; }
+  .svc__foot { margin-top: clamp(20px, 2.4vw, 32px); max-width: 64ch; color: var(--c-ink-text); }
+  @media (min-width: 834px) {
+    .svc__box { grid-template-columns: minmax(240px, 0.55fr) 1fr; }
+  }
+  @media (min-width: 1100px) {
+    .svc__caps { grid-template-columns: 1fr 1fr; column-gap: 12px; }
+    .svc__caps li:nth-last-child(2):nth-child(odd) { border-bottom: 1px solid #e4e4e4; }
+    .svc__panel { padding: 32px 32px 32px 30px; }
+    .svc :global(.svc__cta) { margin-top: auto; padding-top: 24px; border-top: 1px solid #e4e4e4; width: 100%; justify-content: flex-start; }
+    .svc__panel:not([hidden]) { display: flex; flex-direction: column; }
+  }
+</style>

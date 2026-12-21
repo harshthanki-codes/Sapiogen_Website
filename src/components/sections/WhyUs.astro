@@ -1,0 +1,58 @@
+---
+/** "Why businesses choose Sapiogen AI": numbered tabs; the selected number expands with its text. */
+import { whyUs } from '../../data/home';
+const d = whyUs.defaultIndex;
+---
+<section class="why on-dark section" aria-labelledby="why-title">
+  <div class="container">
+    <h2 id="why-title" class="t-h2 why__title">{whyUs.title}</h2>
+    <div class="why__box" data-tabs>
+      <div class="why__tabs" role="tablist" aria-label="Reasons to choose Sapiogen AI">
+        {whyUs.items.map((it, i) => (
+          <button role="tab" id={`why-tab-${it.n}`} aria-controls={`why-panel-${it.n}`} aria-selected={i === d ? 'true' : 'false'} tabindex={i === d ? 0 : -1} class="why__tab">
+            <span class="why__num" aria-hidden="true">{it.n}</span><span class="sr-only">{it.title}</span>
+          </button>
+        ))}
+      </div>
+      {whyUs.items.map((it, i) => (
+        <div role="tabpanel" id={`why-panel-${it.n}`} aria-labelledby={`why-tab-${it.n}`} hidden={i !== d} class="why__panel">
+          <h3 class="why__ptitle">{it.title}</h3>
+          <p>{it.text}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initAllTabs } from '../../scripts/tabs';
+  initAllTabs();
+</script>
+
+<style>
+  .why__title { max-width: 17ch; }
+  .why__box { margin-top: clamp(32px, 5vw, 76px); position: relative; }
+  .why__tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+  .why__tab { border-top: 2px solid #3a3a3d; padding-top: 14px; text-align: left; transition: border-color var(--dur) var(--ease); }
+  .why__num { font-size: clamp(56px, 11vw, 150px); font-weight: 700; line-height: 1; color: #3b3b40; display: block; padding-left: 12%; transition: color var(--dur) var(--ease); }
+  .why__tab:hover .why__num { color: var(--c-blue); }
+  .why__tab:hover { border-color: var(--c-blue); }
+  .why__tab[aria-selected='true'] { border-color: #e5e5e5; }
+  .why__tab[aria-selected='true'] .why__num { color: #fff; }
+  .why__panel { padding-top: 18px; display: grid; gap: 10px; max-width: 40em; }
+  .why__ptitle { font-size: clamp(18px, 1.6vw, 21px); font-weight: 600; }
+  .why__panel p { font-size: 14px; color: var(--c-text-muted); }
+  @media (min-width: 1100px) {
+    .why__tabs { grid-template-columns: 1fr 1fr 3.6fr 1fr; gap: 28px; }
+    .why__tabs:has(.why__tab:nth-child(1)[aria-selected='true']) { grid-template-columns: 3.6fr 1fr 1fr 1fr; }
+    .why__tabs:has(.why__tab:nth-child(2)[aria-selected='true']) { grid-template-columns: 1fr 3.6fr 1fr 1fr; }
+    .why__tabs:has(.why__tab:nth-child(4)[aria-selected='true']) { grid-template-columns: 1fr 1fr 1fr 3.6fr; }
+    .why__tabs { transition: grid-template-columns 420ms var(--ease); }
+    .why__panel { position: absolute; top: 50px; width: 22em; }
+    .why__box:has(.why__tab:nth-child(3)[aria-selected='true']) .why__panel { left: 44%; }
+    .why__box:has(.why__tab:nth-child(1)[aria-selected='true']) .why__panel { left: 14%; }
+    .why__box:has(.why__tab:nth-child(2)[aria-selected='true']) .why__panel { left: 29%; }
+    .why__box:has(.why__tab:nth-child(4)[aria-selected='true']) .why__panel { left: 59%; }
+    .why__tab[aria-selected='true'] .why__num { padding-left: 4%; }
+  }
+</style>

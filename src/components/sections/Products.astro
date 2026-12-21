@@ -1,0 +1,64 @@
+---
+/** "SAGA and SAPTAL": two alternating image/text rows with feature cards. */
+import Icon from '../ui/Icon.astro';
+import Button from '../ui/Button.astro';
+import Media from '../ui/Media.astro';
+import BrandLogo from '../ui/BrandLogo.astro';
+import { products } from '../../data/home';
+import { CONTACT_HREF } from '../../data/site';
+---
+<section class="prod on-dark section" aria-label="SAGA and SAPTAL">
+  <div class="container prod__stack">
+    {products.map((p) => (
+      <article class:list={['prod__row', `prod__row--${p.imageSide}`]} aria-labelledby={`${p.id}-title`}>
+        <div class="prod__media">
+          <Media name={p.image} alt="" tone="blue" widths={[480, 800, 1200]} sizes="(min-width: 1100px) 46vw, 100vw" />
+          <span class="prod__logo"><BrandLogo id={`${p.id}-mark`} name={p.logo} height={34} /></span>
+        </div>
+        <div class="prod__copy">
+          <h2 id={`${p.id}-title`} class="prod__title">{p.title}</h2>
+          <p class="prod__text">{p.text}</p>
+          <ul role="list" class="prod__cards">
+            {p.cards.map((c) => (
+              <li class="prod-card">
+                <span class="prod-card__icon"><Icon name={c.icon} size={16} /></span>
+                <h3 class="prod-card__title">{c.title}</h3>
+                <ul class="checks prod-card__list">{c.points.map((pt) => <li>{pt}</li>)}</ul>
+              </li>
+            ))}
+          </ul>
+          <div class="prod__actions">
+            <Button href={CONTACT_HREF} variant="light" size="sm">Consult Our Strategy Team</Button>
+            <Button href={CONTACT_HREF} variant="outline" size="sm" arrow="none">{p.secondary}</Button>
+          </div>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>
+
+<style>
+  .prod__stack { display: grid; gap: clamp(48px, 6vw, 64px); }
+  .prod__row { display: grid; gap: 24px; align-items: center; }
+  .prod__media { position: relative; border-radius: var(--r-sm); overflow: hidden; aspect-ratio: 16 / 9; }
+  .prod__logo { position: absolute; top: 9%; color: #fff; }
+  .prod__row--left .prod__logo { left: 6%; }
+  .prod__row--right .prod__logo { right: 6%; }
+  .prod__copy { display: grid; gap: 16px; }
+  .prod__title { font-size: clamp(26px, 2.7vw, 34px); line-height: 1.2; font-weight: 700; letter-spacing: -0.01em; }
+  .prod__text { font-size: clamp(14px, 1.2vw, 15.5px); color: var(--c-text-muted); line-height: 1.55; }
+  .prod__cards { display: grid; gap: 10px; margin-top: 6px; }
+  .prod-card { border: 1px solid var(--c-line-dark); border-radius: var(--r-sm); padding: 14px; display: grid; gap: 8px; align-content: start; background: #050505; }
+  .prod-card__icon { width: 28px; height: 28px; border-radius: 6px; background: #1d1d20; display: grid; place-items: center; }
+  .prod-card__title { font-size: 14px; font-weight: 600; }
+  .prod-card__list { font-size: 13px; color: var(--c-text-muted); }
+  .prod__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+  @media (min-width: 600px) { .prod__cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (min-width: 1100px) {
+    .prod__row { grid-template-columns: 1fr 1fr; gap: clamp(28px, 3vw, 40px); }
+    .prod__row--right .prod__media { order: 2; }
+    .prod__media { aspect-ratio: 1.25 / 1; }
+    .prod-card { min-height: 190px; }
+    .prod-card__title, .prod-card__list { font-size: 12.5px; }
+  }
+</style>

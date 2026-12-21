@@ -1,0 +1,60 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/sections/Hero.astro';
+import Brands from '../components/sections/Brands.astro';
+import Services from '../components/sections/Services.astro';
+import Industries from '../components/sections/Industries.astro';
+import PromoCard from '../components/sections/PromoCard.astro';
+import Rules from '../components/sections/Rules.astro';
+import CaseStudies from '../components/sections/CaseStudies.astro';
+import Security from '../components/sections/Security.astro';
+import Products from '../components/sections/Products.astro';
+import TechStack from '../components/sections/TechStack.astro';
+import Partners from '../components/sections/Partners.astro';
+import Process from '../components/sections/Process.astro';
+import Certifications from '../components/sections/Certifications.astro';
+import Testimonials from '../components/sections/Testimonials.astro';
+import WhyUs from '../components/sections/WhyUs.astro';
+import Insights from '../components/sections/Insights.astro';
+import CtaBand from '../components/sections/CtaBand.astro';
+import Faq from '../components/sections/Faq.astro';
+import Footer from '../components/layout/Footer.astro';
+import { consultCard, growthCard, faq } from '../data/home';
+
+const title = 'Sapiogen AI — AI Product Engineering Company';
+const description = 'We design, build and scale reliable AI solutions for startups and enterprises, connected to the systems you already use.';
+
+// FAQPage structured data uses only the answer that exists in the approved design.
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'Organization', name: 'Sapiogen AI', url: Astro.site?.toString(), description },
+    { '@type': 'FAQPage', mainEntity: faq.items.filter((f) => !f.draft).map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+  ],
+};
+---
+<BaseLayout title={title} description={description}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />
+  <main id="main">
+    <Hero />
+    <Brands />
+    <Services />
+    <Industries />
+    <PromoCard id="consult" title={consultCard.title} text={consultCard.text} points={consultCard.points} cta={consultCard.cta} image="consult-ring" />
+    <Rules />
+    <CaseStudies />
+    <PromoCard id="growth" title={growthCard.title} text={growthCard.text} meta={growthCard.clients.join(' · ')} cta={growthCard.cta} image="growth-chart" thin label="Growth consultation" />
+    <Security />
+    <Products />
+    <TechStack />
+    <Partners />
+    <Process />
+    <Certifications />
+    <Testimonials />
+    <WhyUs />
+    <Insights />
+    <CtaBand />
+    <Faq />
+  </main>
+  <Footer />
+</BaseLayout>

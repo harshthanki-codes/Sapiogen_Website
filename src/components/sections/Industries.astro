@@ -1,0 +1,64 @@
+---
+/** Industries: tab list (desktop/tablet: vertical list; mobile: chips) driving image + description. */
+import Button from '../ui/Button.astro';
+import Media from '../ui/Media.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import { industries } from '../../data/home';
+import { CONTACT_HREF } from '../../data/site';
+const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+---
+<section id="industries" class="ind on-dark section" aria-labelledby="industries-title">
+  <div class="container">
+    <SectionHeading id="industries-title" title={industries.title} intro={industries.intro} introWidth="38em" />
+    <div class="ind__body" data-tabs>
+      <div class="ind__media">
+        <Media name="industry-customer-service" alt="Headset on a desk in a customer service centre" tone="dark" widths={[400, 700]} sizes="(min-width: 834px) 26vw, 100vw" />
+      </div>
+      <div class="ind__list" role="tablist" aria-orientation="vertical" aria-label="Industries">
+        {industries.items.map((it, i) => (
+          <button role="tab" id={`ind-tab-${slug(it.name)}`} aria-controls={`ind-panel-${slug(it.name)}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} class="ind__tab">{it.name}</button>
+        ))}
+      </div>
+      <div class="ind__panels">
+        {industries.items.map((it, i) => (
+          <div role="tabpanel" id={`ind-panel-${slug(it.name)}`} aria-labelledby={`ind-tab-${slug(it.name)}`} hidden={i !== 0} class="ind__panel">
+            <p>{it.text}</p>
+            <Button href={CONTACT_HREF} variant="outline" size="sm" arrow="up-right">{industries.cta}</Button>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initAllTabs } from '../../scripts/tabs';
+  initAllTabs();
+</script>
+
+<style>
+  .ind { padding-block: clamp(56px, 7vw, 96px); }
+  @media (min-width: 1024px) {
+    .ind { min-height: 100dvh; display: flex; align-items: center; }
+  }
+  .ind__body { display: grid; gap: 24px; margin-top: clamp(28px, 3.2vw, 44px); grid-template-areas: 'media' 'panel' 'list'; }
+  .ind__media { grid-area: media; border-radius: var(--r-md); overflow: hidden; aspect-ratio: 16 / 10; }
+  .ind__list { grid-area: list; display: flex; flex-wrap: wrap; gap: 8px; }
+  .ind__panels { grid-area: panel; }
+  .ind__tab { font-size: 14px; padding: 8px 12px; border-radius: var(--r-xs); background: #1d1d1f; color: #fff; min-height: 36px; transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease); }
+  .ind__tab[aria-selected='true'] { background: #fff; color: #000; }
+  .ind__panel { display: grid; gap: 20px; justify-items: start; font-size: clamp(15px, 1.2vw, 16px); line-height: 1.6; color: rgba(255,255,255,.88); }
+  @media (min-width: 834px) {
+    .ind__body { grid-template-columns: 0.9fr 1.15fr 0.95fr; grid-template-areas: 'media list panel'; gap: 28px 36px; align-items: start; }
+    .ind__media { aspect-ratio: 1 / 1; }
+    .ind__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 20px; align-content: start; }
+    .ind__tab { background: none; padding: 6px 0; text-align: left; font-size: clamp(14px, 1.1vw, 16px); color: rgba(255,255,255,.68); font-weight: 400; min-height: 34px; }
+    .ind__tab:hover { color: #fff; }
+    .ind__tab[aria-selected='true'] { background: none; color: #fff; font-weight: 700; }
+  }
+  @media (min-width: 1100px) {
+    .ind__body { grid-template-columns: 0.85fr 1.15fr 0.9fr; gap: 36px 48px; }
+    .ind__media { max-width: 360px; aspect-ratio: 1.05 / 1; }
+    .ind__panel { font-size: 15.5px; }
+  }
+</style>

@@ -1,0 +1,44 @@
+---
+import Media from '../ui/Media.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import { process } from '../../data/home';
+---
+<section id="process" class="proc on-dark section" aria-labelledby="proc-title">
+  <div class="container">
+    <SectionHeading id="proc-title" eyebrow={process.eyebrow} title={process.title} intro={process.intro} class="proc__head" />
+    <div class="proc__body">
+      <div class="proc__art"><Media name="process-stack" alt="Isometric stack of five layers representing the engineering stages" tone="dark" widths={[300, 500]} sizes="(min-width: 834px) 26vw, 60vw" /></div>
+      <ol role="list" class="proc__steps">
+        {process.steps.map((s, i) => (
+          <li class:list={['proc-step', i % 2 ? 'proc-step--r' : 'proc-step--l']} style={`--i:${i}`}>
+            <span class="proc-step__n">{s.n}</span>
+            <h3 class="proc-step__title">{s.title}</h3>
+            <p>{s.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  .proc :global(.proc__head h2) { font-weight: 500; font-size: clamp(28px, 3.1vw, 42px); }
+  .proc :global(.proc__head .sh__intro) { font-size: clamp(14px, 1.25vw, 17px); }
+  .proc__body { margin-top: clamp(24px, 3vw, 40px); display: grid; gap: 24px; }
+  .proc__art { width: min(46%, 200px); margin-inline: auto; aspect-ratio: 317 / 651; }
+  .proc__art :global(.media) { object-fit: contain; }
+  .proc__steps { display: grid; gap: 22px; }
+  .proc-step { position: relative; padding-left: 14px; display: grid; gap: 4px; }
+  .proc-step::before { content: ''; position: absolute; left: 0; top: 18px; bottom: 2px; width: 3px; border-radius: 2px; background: linear-gradient(180deg, #7cc6ff, #ff9b7a); }
+  .proc-step__n { font-size: 11px; color: #8fb3ff; }
+  .proc-step__title { font-size: clamp(19px, 1.7vw, 22px); font-weight: 600; }
+  .proc-step p { font-size: 13.5px; color: var(--c-text-muted); max-width: 28ch; }
+  @media (min-width: 834px) {
+    .proc__body { grid-template-columns: 1fr minmax(180px, 240px) 1fr; grid-template-rows: auto; position: relative; }
+    .proc__art { grid-column: 2; grid-row: 1; width: 100%; }
+    .proc__steps { grid-column: 1 / -1; grid-row: 1; grid-template-columns: 1fr minmax(180px, 240px) 1fr; grid-auto-rows: minmax(70px, auto); column-gap: 24px; row-gap: 0; align-content: center; }
+    .proc-step--l { grid-column: 1; }
+    .proc-step--r { grid-column: 3; }
+    .proc-step { grid-row: calc(var(--i) + 1) / span 2; align-self: center; }
+  }
+</style>

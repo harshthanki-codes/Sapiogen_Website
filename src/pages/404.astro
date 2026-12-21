@@ -1,0 +1,15 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/ui/Button.astro';
+---
+<BaseLayout title="Page not found — Sapiogen AI" description="This page is not part of the homepage build yet.">
+  <main id="main" class="nf container">
+    <p class="t-eyebrow">404</p>
+    <h1 class="t-h2">This page isn’t built yet.</h1>
+    <p class="t-lead muted">This submission covers the homepage. Other routes from the navigation and footer are planned pages.</p>
+    <Button href="/" variant="light">Back to the homepage</Button>
+  </main>
+</BaseLayout>
+<style>
+  .nf { min-height: 100dvh; display: grid; place-content: center; justify-items: start; gap: 18px; max-width: 760px; }
+</style>
