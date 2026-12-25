@@ -89,6 +89,9 @@ test('metadata: canonical, social image, robots and sitemap agree', async ({ pag
   const image = (await page.locator('meta[property="og:image"]').getAttribute('content'))!;
   expect(new URL(image).origin).toBe(origin);
   expect((await request.get(new URL(image).pathname)).headers()['content-type']).toContain('image/jpeg');
+  for (const icon of await page.locator('link[rel="icon"], link[rel="apple-touch-icon"]').evaluateAll((l) => l.map((e) => e.getAttribute('href')!))) {
+    expect((await request.get(icon)).status(), icon).toBe(200);
+  }
   expect(await (await request.get('/robots.txt')).text()).toContain(`${origin}/sitemap-index.xml`);
   const sitemap = await (await request.get('/sitemap-0.xml')).text();
   expect(sitemap).toContain(`<loc>${canonical}</loc>`);
