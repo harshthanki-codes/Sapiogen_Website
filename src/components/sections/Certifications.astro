@@ -25,12 +25,13 @@ const find = (id: string) => Object.entries(files).find(([p]) => p.split('/').po
 <style>
   .cert { background: var(--g-cert); color: #fff; }
   .cert :global(.sh__intro) { font-size: clamp(14px, 1.25vw, 17px); }
-  .cert__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: clamp(32px, 5vw, 72px); }
-  .cert-tile { background: #fff; border-radius: var(--r-sm); aspect-ratio: 1.6; display: grid; place-items: center; padding: 9% 14%; color: #10408f; overflow: hidden; min-height: 0; }
-  .cert-tile :global(.cert-tile__img) { width: 100%; height: 100%; object-fit: contain; }
+  .cert__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; justify-content: center; margin-top: clamp(32px, 5vw, 72px); }
+  .cert-tile { background: #fff; border-radius: var(--r-sm); aspect-ratio: 1.6; position: relative; display: grid; place-items: center; color: #10408f; min-width: 0; }
+  .cert-tile :global(.cert-tile__img) { position: absolute; inset: 11% 14%; width: 72%; height: 78%; object-fit: contain; }
   .cert-tile__badge { font-weight: 800; font-size: clamp(15px, 1.8vw, 22px); text-align: center; line-height: 1.15; }
+  .cert-tile:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 5px); }
   @media (min-width: 834px) {
     .cert__grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
-    .cert-tile { flex: 0 0 calc((100% - 36px) / 4); }
+    .cert-tile, .cert-tile:last-child:nth-child(odd) { flex: 0 0 calc((100% - 37px) / 4); width: auto; }
   }
 </style>

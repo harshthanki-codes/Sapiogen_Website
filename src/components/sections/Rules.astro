@@ -8,7 +8,7 @@ import SectionHeading from '../ui/SectionHeading.astro';
 import { rules } from '../../data/home';
 const openIndex = rules.items.length - 1;
 ---
-<section class="rules on-dark section" aria-labelledby="rules-title">
+<section id="rules" class="rules on-dark section" aria-labelledby="rules-title">
   <div class="container">
     <SectionHeading id="rules-title" title={rules.title} intro={rules.intro} align="center" />
     <ol role="list" class="rules__list" data-accordion="single">
@@ -16,7 +16,7 @@ const openIndex = rules.items.length - 1;
         <li class="rule" data-accordion-item data-open={i === openIndex ? '' : undefined}>
           <Media name="rule-gradient" alt="" tone="green" class="rule__bg" widths={[640, 1000]} sizes="(min-width: 1100px) 45vw, 100vw" />
           <h3 class="rule__h">
-            <button class="rule__btn" aria-expanded={i === openIndex ? 'true' : 'false'} aria-controls={`rule-${r.n}`} data-accordion-trigger>
+            <button type="button" class="rule__btn" aria-expanded={i === openIndex ? 'true' : 'false'} aria-controls={`rule-${r.n}`} data-accordion-trigger>
               <span class="rule__n">{r.n}</span>
               <span class="rule__title">{r.title}</span>
               <span class="rule__plus" aria-hidden="true"><Icon name="plus" size={18} /></span>
@@ -24,18 +24,13 @@ const openIndex = rules.items.length - 1;
           </h3>
           <div id={`rule-${r.n}`} class="rule__panel" hidden={i !== openIndex}>
             <p>{r.text}</p>
-            <div class="rule__foot"><span class="rule__badge">{r.n}</span><span class="rule__go" aria-hidden="true"><Icon name="arrow-up-right" size={26} /></span></div>
+            <div class="rule__foot"><span class="rule__badge">{r.n}</span><a class="rule__go" href="/#process" aria-label="See our engineering process"><Icon name="arrow-up-right" size={26} /></a></div>
           </div>
         </li>
       ))}
     </ol>
   </div>
 </section>
-
-<script>
-  import { initAllAccordions } from '../../scripts/accordion';
-  initAllAccordions();
-</script>
 
 <style>
   .rules { padding-block: clamp(64px, 8vw, 112px); }
@@ -47,15 +42,19 @@ const openIndex = rules.items.length - 1;
   .rule :global(.rule__bg) { position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity var(--dur) var(--ease); }
   .rule[data-open] { background: #0d1a12; color: #fff; }
   .rule[data-open] :global(.rule__bg) { opacity: 1; }
+  /* Scrim over the green artwork so the white copy meets AA. */
+  .rule[data-open]::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(4, 14, 9, 0.62), rgba(4, 14, 9, 0.5) 45%, rgba(4, 14, 9, 0.1)); }
+  @media (max-width: 1099px) { .rule[data-open]::after { background: rgba(4, 14, 9, 0.58); } }
   .rule__h { font: inherit; }
   .rule__btn { width: 100%; display: flex; align-items: center; gap: 10px; padding: 16px 18px; text-align: left; font-weight: 600; font-size: 15px; min-height: 52px; }
   .rule__n { font-size: 13px; }
   .rule__title { flex: 1; }
   .rule[data-open] .rule__btn { cursor: default; padding: clamp(24px, 4vw, 40px) clamp(20px, 3vw, 28px) 8px; font-size: clamp(22px, 2.6vw, 30px); font-weight: 700; }
   .rule[data-open] .rule__n, .rule[data-open] .rule__plus { display: none; }
-  .rule__panel { padding: 0 clamp(20px, 3vw, 28px) clamp(18px, 2.4vw, 24px); display: grid; gap: 18px; font-size: clamp(14px, 1.2vw, 15.8px); color: rgba(255,255,255,.88); }
+  .rule__panel { padding: 0 clamp(20px, 3vw, 28px) clamp(18px, 2.4vw, 24px); display: grid; gap: 18px; font-size: var(--fs-body); color: rgba(255,255,255,.88); }
   .rule__foot { display: flex; justify-content: space-between; align-items: center; }
   .rule__badge, .rule__go { width: clamp(40px, 4.4vw, 58px); aspect-ratio: 1; border-radius: 50%; background: var(--c-cream); color: #111; display: grid; place-items: center; font-size: clamp(15px, 1.6vw, 20px); font-weight: 500; }
+  .rule__go:hover { background: #fff; }
 
   @media (min-width: 1100px) {
     .rules__list { display: flex; gap: 22px; height: 440px; }

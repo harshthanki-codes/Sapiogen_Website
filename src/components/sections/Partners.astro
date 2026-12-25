@@ -3,7 +3,7 @@ import BrandLogo from '../ui/BrandLogo.astro';
 import SectionHeading from '../ui/SectionHeading.astro';
 import { partners } from '../../data/home';
 ---
-<section class="ptn on-dark section" aria-labelledby="ptn-title">
+<section id="partners" class="ptn on-dark section" aria-labelledby="ptn-title">
   <div class="container">
     <div class="ptn__head">
       <span class="ptn__watermark" aria-hidden="true">{partners.watermark}</span>
@@ -12,7 +12,7 @@ import { partners } from '../../data/home';
     <ul role="list" class="ptn__grid">
       {partners.items.map((p) => (
         <li class="ptn-card">
-          <BrandLogo id={p.id} name={p.label} height={48} decorative />
+          <BrandLogo id={p.id} name={p.label} height={44} decorative />
           <span class="ptn-card__label">{p.label}</span>
         </li>
       ))}
@@ -27,7 +27,8 @@ import { partners } from '../../data/home';
   .ptn__head :global(.sh__intro) { font-size: clamp(14px, 1.25vw, 17px); }
   .ptn__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: clamp(28px, 3.6vw, 48px); position: relative; }
   .ptn-card { background: #1b1b1d; border: 1px solid #ffffff10; border-radius: var(--r-sm); aspect-ratio: 1 / 0.92; display: grid; place-items: center; align-content: center; gap: 18px; padding: 16px; text-align: center; color: #fff; }
-  .ptn-card__label { font-size: 13px; }
-  @media (min-width: 834px) { .ptn__grid { grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: stretch; } .ptn-card { aspect-ratio: auto; min-height: 168px; } }
-  @media (min-width: 1100px) { .ptn-card { min-height: 222px; } }
+  .ptn-card:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 6px); }
+  .ptn-card__label { font-size: 14px; }
+  @media (min-width: 834px) { .ptn__grid { grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: stretch; } .ptn-card, .ptn-card:last-child:nth-child(odd) { grid-column: auto; width: auto; justify-self: stretch; aspect-ratio: auto; min-height: 168px; } }
+  @media (min-width: 1100px) { .ptn-card, .ptn-card:last-child:nth-child(odd) { min-height: 222px; } }
 </style>

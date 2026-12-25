@@ -17,7 +17,7 @@ interface Props {
 }
 const { id, title, text, points, meta, cta, image, thin = false, label } = Astro.props;
 ---
-<section class="promo on-dark" aria-labelledby={label ? undefined : `${id}-title`} aria-label={label}>
+<section id={id} class="promo on-dark" aria-labelledby={label ? undefined : `${id}-title`} aria-label={label}>
   <div class="container">
     <div class:list={['promo__card', { 'promo__card--thin': thin }]}>
       <Media name={image} alt="" class="promo__art" tone="blue" widths={[640, 1000, 1400]} sizes="(min-width: 834px) 90vw, 100vw" />
@@ -44,10 +44,15 @@ const { id, title, text, points, meta, cta, image, thin = false, label } = Astro
   .promo__copy { padding: clamp(24px, 3.8vw, 42px); display: grid; gap: 14px; justify-items: start; max-width: 600px; }
   .promo__title { font-size: clamp(26px, 3.3vw, 38.4px); line-height: 1.22; font-weight: 700; letter-spacing: -0.01em; }
   .promo__title--thin { font-weight: 500; }
-  .promo__text { font-size: clamp(14px, 1.15vw, 15.8px); color: rgba(255,255,255,.88); max-width: 34em; }
+  .promo__text { font-size: var(--fs-body); color: rgba(255,255,255,.88); max-width: 34em; }
   .promo__points { font-size: clamp(13px, 1.1vw, 15px); gap: 6px; }
   .promo__meta { font-size: clamp(13px, 1.1vw, 15px); color: rgba(255,255,255,.85); }
   .promo__copy :global(.btn) { margin-top: 6px; }
+  /* The artwork sits closer to the copy on tablets: narrower measure, longer scrim. */
+  @media (min-width: 600px) and (max-width: 1099px) {
+    .promo__copy { max-width: 58%; }
+    .promo__card::after { background: linear-gradient(90deg, rgba(2,6,20,.88) 0%, rgba(2,6,20,.8) 50%, transparent 78%); }
+  }
   @media (max-width: 599px) {
     .promo__card { align-items: flex-end; min-height: 520px; }
     .promo__card::after { background: linear-gradient(0deg, rgba(2,6,20,.92) 35%, rgba(2,6,20,.35) 75%, transparent); }

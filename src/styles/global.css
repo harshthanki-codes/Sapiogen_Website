@@ -3,7 +3,7 @@
 /* ---------- Reset ---------- */
 *, *::before, *::after { box-sizing: border-box; }
 * { margin: 0; }
-html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 24px; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: var(--header-h-stuck); }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
 body {
   font-family: var(--font-sans);
@@ -23,6 +23,9 @@ ul[role='list'], ol[role='list'] { list-style: none; padding: 0; }
 h1, h2, h3, h4 { text-wrap: balance; }
 p { text-wrap: pretty; }
 body.is-locked { overflow: hidden; }
+main:focus { outline: none; }
+/* Deep links target a tab: keep its heading and panel in view around it. */
+[role='tab'] { scroll-margin-block: 40vh; }
 /* The hidden attribute must always win over component display rules. */
 [hidden]:not([hidden='until-found']) { display: none !important; }
 
@@ -49,6 +52,13 @@ body.is-locked { overflow: hidden; }
 .on-dark { color: var(--c-text); background: var(--c-black); }
 .muted { color: var(--c-text-muted); }
 .on-light .muted { color: var(--c-ink-muted); }
+
+/* Round previous / next controls (testimonials, security cards) */
+.round-btn { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: #15161a; border: 1px solid #ffffff40; color: #fff; transition: background-color var(--dur) var(--ease); }
+.round-btn:hover { background: #2a2b31; }
+.round-btn--light { background: #fff; color: #111; }
+.round-btn--light:hover { background: #dfe6ff; }
+.round-btn:disabled { opacity: 0.4; cursor: default; }
 
 /* Check list (✓ items) */
 .checks { list-style: none; padding: 0; display: grid; gap: 0.45em; }

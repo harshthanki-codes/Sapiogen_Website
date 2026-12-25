@@ -28,9 +28,9 @@ const iconName = arrow === 'up-right' ? 'arrow-up-right' : 'arrow-right';
     transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease), transform var(--dur) var(--ease), border-color var(--dur) var(--ease);
     min-height: 44px;
   }
-  .btn--sm { font-size: 13px; padding: 0.7em 1.15em; min-height: 38px; }
+  .btn--sm { font-size: 13px; padding: 0.7em 1.15em; min-height: 40px; }
   .btn--md { font-size: 14px; padding: 0.85em 1.4em; }
-  .btn--lg { font-size: var(--fs-btn); font-weight: var(--fw-btn); padding: 0.9em 1.75em; min-height: 52px; }
+  .btn--lg { font-size: var(--fs-btn); line-height: var(--lh-btn); font-weight: var(--fw-btn); padding: 0.9em 1.75em; min-height: 52px; }
   .btn :global(.btn__icon) { flex: none; stroke-width: 2.25; transition: transform var(--dur) var(--ease); }
   .btn:hover :global(.btn__icon) { transform: translateX(2px); }
   .btn--light { background: var(--c-white); color: var(--c-ink-text); }

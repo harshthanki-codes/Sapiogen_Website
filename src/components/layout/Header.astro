@@ -1,6 +1,7 @@
 ---
 /**
- * Site header (sits over the hero, as designed).
+ * Site header. Transparent over the hero, as designed; stays fixed with a solid bar once
+ * the page scrolls, because the homepage is ~20 screens long.
  * ≥1100px: inline nav + mega menus ("Navigation menus / Desktop" in Figma).
  * <1100px: "Get in touch" (≥600px) + menu button → full-width panel
  * ("Tablet / Navigation open", "Mobile / Navigation open").
@@ -17,67 +18,71 @@ import { NAV, SERVICES_MENU, INDUSTRIES_MENU, BLOGS_MENU, CONTACT_HREF } from '.
 
     <nav class="hdr__nav" aria-label="Main">
       <ul role="list" class="hdr__list">
-        {NAV.map((item) => item.menu ? (
-          <li data-mega-item>
-            <button class="hdr__link" aria-expanded="false" aria-controls={`mega-${item.menu}`} data-mega-trigger>
-              {item.label}
-            </button>
+        {NAV.map((item) => (
+          <li data-mega-item={item.menu ? '' : undefined}>
+            {item.menu ? (
+              <button type="button" class="hdr__link" aria-expanded="false" aria-controls={`mega-${item.menu}`} data-mega-trigger>
+                {item.label}<Icon name="chevron-down" size={14} class="hdr__chev" />
+              </button>
+            ) : (
+              <a class="hdr__link" href={item.href}>{item.label}</a>
+            )}
+
+            {/* Panels sit inside their list item: Tab moves from trigger straight into the menu,
+                and the pointer never leaves the item on its way there. */}
+            {item.menu === 'services' && (
+              <div id="mega-services" class="mega" data-mega-panel hidden>
+                <div class="mega__card mega__card--services">
+                  <div class="mega__cols">
+                    {SERVICES_MENU.map((col) => (
+                      <div>
+                        <p class="mega__title"><a href={col.href}><Icon name="arrow-up-right" size={12} /> {col.title}</a></p>
+                        <ul role="list">{col.links.map((l) => <li><a href={col.href}>{l}</a></li>)}</ul>
+                      </div>
+                    ))}
+                  </div>
+                  <div class="mega__banner">
+                    <p class="mega__banner-title">Have One Workflow in Mind?</p>
+                    <Button href={CONTACT_HREF} size="sm" variant="light">Contact Us</Button>
+                  </div>
+                </div>
+              </div>
+            )}
+            {item.menu === 'industries' && (
+              <div id="mega-industries" class="mega" data-mega-panel hidden>
+                <div class="mega__card mega__card--industries">
+                  <ul role="list" class="mega__list">
+                    {INDUSTRIES_MENU.map((l) => <li><a href={l.href}><Icon name="arrow-right" size={12} /> {l.label}</a></li>)}
+                  </ul>
+                  <Media name="rule-gradient" alt="" tone="green" class="mega__art" widths={[480]} sizes="400px" lowPriority />
+                </div>
+              </div>
+            )}
+            {item.menu === 'blogs' && (
+              <div id="mega-blogs" class="mega" data-mega-panel hidden>
+                <div class="mega__card mega__card--blogs">
+                  <p class="mega__title">Recommended Blogs</p>
+                  <ul role="list">
+                    {BLOGS_MENU.map((p) => (
+                      <li><a href={`/#post-${p.image}`}><Media name={p.image} alt="" tone="dark" class="mega__thumb" widths={[240]} sizes="120px" lowPriority /><span>{p.label}</span></a></li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            )}
           </li>
-        ) : (
-          <li><a class="hdr__link" href={item.href}>{item.label}</a></li>
         ))}
       </ul>
     </nav>
 
     <div class="hdr__actions">
       <Button href={CONTACT_HREF} variant="light" size="sm" arrow="up-right" class="hdr__cta">Get in touch</Button>
-      <button class="hdr__burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" data-mobile-toggle>
+      <button type="button" class="hdr__burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" data-mobile-toggle>
         <Icon name="menu" size={18} />
       </button>
     </div>
   </div>
-  <div class="container"><hr class="hdr__rule" /></div>
-
-  <!-- Mega menus (desktop) -->
-  <div class="container hdr__mega-wrap">
-    <div id="mega-services" class="mega mega--services" data-mega-panel hidden>
-      <div class="mega__cols">
-        {SERVICES_MENU.map((col) => (
-          <div>
-            <p class="mega__title"><Icon name="arrow-up-right" size={12} /> {col.title}</p>
-            <ul role="list">{col.links.map((l) => <li><a href="#services">{l}</a></li>)}</ul>
-          </div>
-        ))}
-      </div>
-      <div class="mega__banner">
-        <p class="mega__banner-title">Have One Workflow in Mind?</p>
-        <Button href={CONTACT_HREF} size="sm" variant="light">Contact Us</Button>
-      </div>
-    </div>
-
-    <div id="mega-industries" class="mega mega--industries" data-mega-panel hidden>
-      <ul role="list" class="mega__list">
-        {INDUSTRIES_MENU.map((l) => <li><a href="#industries"><Icon name="arrow-right" size={12} /> {l}</a></li>)}
-      </ul>
-      <Media name="rule-gradient" alt="" tone="green" class="mega__art" widths={[480]} sizes="400px" lowPriority />
-    </div>
-
-    <div id="mega-blogs" class="mega mega--blogs" data-mega-panel hidden>
-      <ul role="list" class="mega__cats">
-        {BLOGS_MENU.categories.map((c, i) => (
-          <li><a href="#insights" class:list={[{ 'is-active': i === 0 }]}>{c}{i === 0 && <Icon name="arrow-right" size={14} />}</a></li>
-        ))}
-      </ul>
-      <div class="mega__recent">
-        <p class="mega__title">Recommended Blogs</p>
-        <ul role="list">
-          {BLOGS_MENU.recommended.map((t, i) => (
-            <li><a href="#insights"><Media name={['blog-erp', 'blog-tally', 'blog-photo'][i]} alt="" tone="dark" class="mega__thumb" widths={[240]} sizes="120px" lowPriority /><span>{t}</span></a></li>
-          ))}
-        </ul>
-      </div>
-    </div>
-  </div>
+  <div class="container hdr__rule-wrap"><hr class="hdr__rule" /></div>
 
   <!-- Mobile / tablet panel -->
   <div id="mobile-menu" class="mpanel" data-mobile-panel hidden>
@@ -98,20 +103,20 @@ import { NAV, SERVICES_MENU, INDUSTRIES_MENU, BLOGS_MENU, CONTACT_HREF } from '.
   </div>
 </header>
 
-<script>
-  import { initMenu } from '../../scripts/menu';
-  document.querySelectorAll<HTMLElement>('[data-header]').forEach(initMenu);
-</script>
-
 <style>
-  .hdr { position: absolute; inset: 0 0 auto; z-index: 50; color: var(--c-white); }
-  .hdr__bar { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-top: clamp(16px, 2.2vw, 28px); padding-bottom: clamp(12px, 1.4vw, 20px); }
+  .hdr { position: fixed; inset: 0 0 auto; z-index: 50; color: var(--c-white); transition: background-color var(--dur) var(--ease); }
+  .hdr[data-stuck] { background: #05070d; box-shadow: 0 1px 0 rgba(255, 255, 255, 0.12); }
+  .hdr[data-stuck] .hdr__bar { padding-block: 10px; }
+  .hdr[data-stuck] .hdr__rule-wrap { display: none; }
+  .hdr__bar { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-top: clamp(16px, 2.2vw, 28px); padding-bottom: clamp(12px, 1.4vw, 20px); }
   .hdr__logo { flex: none; }
   .hdr__rule { border: 0; border-top: 1px solid rgba(255, 255, 255, 0.22); margin: 0; }
   .hdr__nav { display: none; }
   .hdr__list { display: flex; gap: clamp(18px, 2vw, 28px); }
-  .hdr__list li { display: flex; }
-  .hdr__link { display: inline-flex; align-items: center; font-size: clamp(15px, 1.15vw, 17px); line-height: 1.3; font-weight: 500; padding: 6px 2px; position: relative; white-space: nowrap; }
+  .hdr__list > li { display: flex; }
+  .hdr__link :global(.hdr__chev) { margin-left: 5px; transition: transform var(--dur) var(--ease); }
+  .hdr__link[aria-expanded='true'] :global(.hdr__chev) { transform: rotate(180deg); }
+  .hdr__link { display: inline-flex; align-items: center; font-size: clamp(15px, 1.15vw, 17px); line-height: 1.3; font-weight: 500; padding: 10px 2px; position: relative; white-space: nowrap; }
   .hdr__link::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1.5px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform var(--dur) var(--ease); }
   .hdr__link:hover::after, .hdr__link[aria-expanded='true']::after { transform: scaleX(1); }
   .hdr__actions { display: flex; align-items: center; gap: 12px; }
@@ -125,32 +130,27 @@ import { NAV, SERVICES_MENU, INDUSTRIES_MENU, BLOGS_MENU, CONTACT_HREF } from '.
   }
 
   /* Mega menus */
-  .hdr__mega-wrap { position: relative; }
-  .mega {
-    position: absolute; left: var(--gutter); right: var(--gutter); top: 14px; z-index: 60;
-    background: var(--c-white); color: var(--c-ink-text); border-radius: var(--r-md);
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35); padding: 28px; font-size: 13px;
-    animation: mega-in var(--dur) var(--ease);
-  }
+  .mega { position: absolute; left: var(--gutter); right: var(--gutter); top: 100%; z-index: 60; padding-top: 12px; animation: mega-in var(--dur) var(--ease); }
+  .mega__card { background: var(--c-white); color: var(--c-ink-text); border-radius: var(--r-md); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35); font-size: 14px; overflow: auto; max-height: calc(100dvh - 110px); }
   @keyframes mega-in { from { opacity: 0; transform: translateY(-6px); } }
-  .mega a { color: #3b3f47; display: inline-flex; align-items: center; gap: 6px; padding: 3px 0; }
-  .mega a:hover { color: var(--c-blue); }
-  .mega__title { font-weight: 700; display: flex; align-items: center; gap: 6px; margin-bottom: 8px; color: var(--c-ink-text); }
+  .mega li { display: block; }
+  .mega li a, .mega__title a { color: #3b3f47; display: inline-flex; align-items: center; gap: 6px; padding: 4px 0; }
+  .mega li a:hover, .mega__title a:hover { color: var(--c-blue); }
+  .mega__title, .mega__title a { font-weight: 700; color: var(--c-ink-text); }
+  .mega__title { margin-bottom: 6px; }
+  .mega__card--services { padding: 28px; }
   .mega__cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px 28px; }
-  .mega__banner { margin-top: 24px; border-radius: var(--r-sm); padding: 28px; display: grid; justify-items: center; gap: 12px;
+  .mega__banner { margin-top: 24px; border-radius: var(--r-sm); padding: 24px; display: flex; justify-content: center; align-items: center; gap: 24px;
     background: radial-gradient(60% 120% at 80% 50%, #2f6bff88, transparent 70%), linear-gradient(90deg, #04124a, #0b33a8); color: #fff; }
-  .mega__banner-title { font-size: 24px; font-weight: 700; }
-  .mega--industries { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; max-width: 760px; padding: 0; overflow: hidden; }
-  .mega__list { padding: 28px; display: grid; gap: 10px; }
-  .mega__art { min-height: 260px; }
-  .mega--blogs { display: grid; grid-template-columns: 220px 1fr; max-width: 760px; left: auto; padding: 0; overflow: hidden; }
-  .mega__cats { padding: 20px; border-right: 1px solid var(--c-line-light); display: grid; align-content: start; gap: 6px; }
-  .mega__cats a { width: 100%; padding: 8px 12px; border-radius: var(--r-xs); justify-content: space-between; }
-  .mega__cats a.is-active { background: var(--c-blue); color: #fff; }
-  .mega__recent { padding: 20px; }
-  .mega__recent ul { display: grid; gap: 12px; }
-  .mega__recent a { gap: 14px; }
-  .mega__recent :global(.mega__thumb) { width: 96px; height: 56px; min-height: 0; border-radius: var(--r-xs); flex: none; }
+  .mega__banner-title { font-size: 22px; font-weight: 700; }
+  .mega__card--industries { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; max-width: 760px; margin-inline: auto; }
+  .mega__list { padding: 28px; display: grid; gap: 8px; }
+  .mega__card :global(.mega__art) { min-height: 260px; }
+  .mega__card--blogs { max-width: 560px; margin-left: auto; padding: 24px; }
+  .mega__card--blogs ul { display: grid; gap: 12px; }
+  .mega__card--blogs li a { gap: 14px; }
+  .mega__card--blogs :global(picture) { flex: none; }
+  .mega__card :global(.mega__thumb) { width: 96px; height: 56px; border-radius: var(--r-xs); flex: none; }
 
   /* Mobile panel */
   .mpanel { position: fixed; inset: 0 0 auto; z-index: 70; background: #0a0c10; color: #fff; max-height: 100dvh; overflow-y: auto; box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5); animation: mega-in var(--dur) var(--ease); }

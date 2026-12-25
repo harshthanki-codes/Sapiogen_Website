@@ -18,24 +18,24 @@ import WhyUs from '../components/sections/WhyUs.astro';
 import Insights from '../components/sections/Insights.astro';
 import CtaBand from '../components/sections/CtaBand.astro';
 import Faq from '../components/sections/Faq.astro';
-import Footer from '../components/layout/Footer.astro';
 import { consultCard, growthCard, faq } from '../data/home';
 
 const title = 'Sapiogen AI — AI Product Engineering Company';
 const description = 'We design, build and scale reliable AI solutions for startups and enterprises, connected to the systems you already use.';
 
+const orgId = new URL('/#organization', Astro.site).toString();
 // FAQPage structured data uses only the answer that exists in the approved design.
 const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
-    { '@type': 'Organization', name: 'Sapiogen AI', url: Astro.site?.toString(), description },
+    { '@type': 'Organization', '@id': orgId, name: 'Sapiogen AI', url: Astro.site?.toString(), logo: new URL('/apple-touch-icon.png', Astro.site).toString(), description },
+    { '@type': 'WebSite', name: 'Sapiogen AI', url: Astro.site?.toString(), publisher: { '@id': orgId } },
     { '@type': 'FAQPage', mainEntity: faq.items.filter((f) => !f.draft).map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
   ],
 };
 ---
 <BaseLayout title={title} description={description}>
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />
-  <main id="main">
     <Hero />
     <Brands />
     <Services />
@@ -55,6 +55,4 @@ const jsonLd = {
     <Insights />
     <CtaBand />
     <Faq />
-  </main>
-  <Footer />
 </BaseLayout>

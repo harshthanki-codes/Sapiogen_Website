@@ -6,7 +6,5 @@ dist/
 !.env.example
 .DS_Store
 .vercel
-qa/screens/
-qa/lh-*.json
-qa/capture/*.jpg
-qa/capture/plan.json
+test-results/
+playwright-report/

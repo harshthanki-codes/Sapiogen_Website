@@ -140,7 +140,7 @@ Recommended handling: build as designed, list each item in the README "Design no
 
 Font family and fallback · every colour hex and gradient stop · spacing scale and section paddings · exact radii, borders, shadows · image crops/focal points and export formats · icon SVGs · hidden tab/accordion content (listed in §6) · link targets · hover/focus/motion specs · mega-menu trigger mapping.
 
-**To unblock:** duplicate the file into the Figma account connected to Claude (harsh.h.thanki@gmail.com) — or share it with that account. Then exact tokens, layout values and all assets can be pulled directly instead of measured.
+**To unblock:** duplicate the file into the Figma account connected to Claude — or share it with that account. Then exact tokens, layout values and all assets can be pulled directly instead of measured.
 
 ---
 

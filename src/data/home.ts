@@ -43,7 +43,7 @@ export const services = {
   footnote:
     'As an AI agent development company and a custom AI development company, we take each capability from design to production, not just to a prototype.',
   capabilitiesLabel: 'Our capabilities',
-  cta: 'Explore this Service',
+  cta: 'Discuss this Service',
   items: [
     { id: 'strategy', name: 'AI Strategy and Consulting', icon: 'compass', tagline: 'Know where AI pays off before you build.',
       capabilities: ['Enterprise AI Consulting', 'AI Readiness Assessment', 'AI Use Case Discovery', 'AI ROI and Feasibility Analysis', 'AI Transformation Consulting'] },
@@ -68,7 +68,7 @@ export const services = {
 export const industries = {
   title: 'AI Solutions Built for Your Industry',
   intro: 'Every industry has its own data, rules and daily pressures, so we don’t use one AI model for all of them.',
-  cta: 'Know more',
+  cta: 'Discuss Your Project',
   items: [
     { name: 'Customer Service', text: 'Virtual assistants answer customer queries 24/7, in your brand’s tone and from your own knowledge base. They prioritise urgent tickets, summarise long conversations and pass complex cases to the right agent with full context. Your team spends less time on repeat questions and more time solving real problems.' },
     { name: 'Retail and eCommerce', draft: true, text: 'AI that works inside your store and back office, from product data and support to demand planning, connected to platforms like Shopify.' },
@@ -118,7 +118,6 @@ export interface CaseStudy {
   paragraphs: string[];
   stats: { value: string; label: string }[];
   image?: string;
-  cta: string;
   draft?: boolean;
 }
 
@@ -126,37 +125,36 @@ export interface CaseStudy {
  *  no card in the design — they show a holding card without invented metrics. */
 export const caseStudies = {
   title: 'Real AI, Engineered by Sapiogen AI',
+  /** Design says "View … Case Study"; no case-study pages exist, so the label says where it goes. */
+  cta: 'Ask About This Project',
   items: [
     { id: 'cynix', tab: 'Cynix', name: 'CYNIX', sector: 'Computer Manufacturing', logo: 'cynix', tone: 'cream', image: 'case-cynix',
       paragraphs: [
         'CYNIX, a Make in India computer manufacturer, needed every unit checked before packing without slowing the line.',
         'We added AI visual inspection at final QC and a forecasting engine that plans demand and components across 7 product lines.',
       ],
-      stats: [ { value: '100%', label: 'of units AI-inspected before packing' }, { value: 'Under 1 sec', label: 'per defect check' } ],
-      cta: 'View CYNIX Case Study' },
+      stats: [ { value: '100%', label: 'of units AI-inspected before packing' }, { value: 'Under 1 sec', label: 'per defect check' } ], },
     { id: 'jintech', tab: 'Jintech', name: 'Jintech', sector: 'IT Hardware Distribution', logo: 'jintech', tone: 'aqua', image: 'case-chip',
       paragraphs: [
         'Jintech, an IT hardware distributor, needed one connected system across its branches.',
         'We brought sales, service and repair onto one Odoo ERP, with a custom GeM module for bids, EMD/PBG and milestones.',
       ],
-      stats: [ { value: '10,000+', label: 'customer records unified across 4 branches' }, { value: '100%', label: 'serial-number traceability' } ],
-      cta: 'View Jintech Case Study' },
+      stats: [ { value: '10,000+', label: 'customer records unified across 4 branches' }, { value: '100%', label: 'serial-number traceability' } ], },
     { id: 'hilson', tab: 'Hilson Technology', name: 'Hilson Technology', sector: 'Government Tenders and IT Supply', logo: 'hilson', tone: 'mint', image: 'case-chip',
       paragraphs: [
         'Hilson Technology needed a faster way to handle long GeM bid documents and keep every order on track.',
         'We built a bid analyst, a spec matcher and an order and CRAC tracker that send reminders on WhatsApp. Everything syncs both ways with TallyPrime, which stays the system of record.',
       ],
-      stats: [ { value: 'Minutes', label: 'to summarise a bid PDF' }, { value: 'Zero', label: 'double entry, with every contract tracked to payment' } ],
-      cta: 'View Hilson Case Study' },
+      stats: [ { value: 'Minutes', label: 'to summarise a bid PDF' }, { value: 'Zero', label: 'double entry, with every contract tracked to payment' } ], },
     { id: 'wephix', tab: 'Wephix', name: 'Wephix', logo: 'wephix', tone: 'cream', draft: true,
       paragraphs: ['AI photo grading that speeds up review workflows with consistent, high quality checks.'],
-      stats: [], cta: 'Ask About This Project' },
+      stats: [] },
     { id: 'loggas', tab: 'Loggas Technology', name: 'Loggas Technology', logo: 'loggas', tone: 'mint', draft: true,
       paragraphs: ['The full case study is available on request. Talk to our team for the details.'],
-      stats: [], cta: 'Ask About This Project' },
+      stats: [] },
     { id: 'avaaz', tab: 'Avaaz Automations', name: 'Avaaz Automations', logo: 'avaaz', tone: 'aqua', draft: true,
       paragraphs: ['The full case study is available on request. Talk to our team for the details.'],
-      stats: [], cta: 'Ask About This Project' },
+      stats: [] },
   ] satisfies CaseStudy[],
 };
 
@@ -190,7 +188,7 @@ export const products = [
       { title: 'Develop', icon: 'square-code', points: ['Frontend Engineering', 'Backend Services', 'Data and Integrations'] },
       { title: 'Deliver', icon: 'scan', points: ['Quality Assurance', 'Secure Deployment', 'Full Code Handover'] },
     ],
-    secondary: 'See How SAGA Works',
+    secondary: { label: 'See How SAGA Works', href: '/#process' },
   },
   {
     id: 'saptal', logo: 'SAPTAL', image: 'saptal', imageSide: 'right' as const,
@@ -201,9 +199,9 @@ export const products = [
       { title: 'Software Talent', icon: 'layers', points: ['Frontend Developers', 'Backend Developers', 'QA and DevOps Engineers'] },
       { title: 'Flexible Engagement', icon: 'scan', points: ['Part-Time or Full-Time', 'Short or Long Term', 'Easy to Scale'] },
     ],
-    secondary: 'See How SAPTAL Works',
+    secondary: { label: 'Ask About SAPTAL' },
   },
-] satisfies { id: string; logo: string; image: string; imageSide: 'left' | 'right'; title: string; text: string; cards: { title: string; icon: IconName; points: string[] }[]; secondary: string }[];
+] satisfies { id: string; logo: string; image: string; imageSide: 'left' | 'right'; title: string; text: string; cards: { title: string; icon: IconName; points: string[] }[]; secondary: { label: string; href?: string } }[];
 
 /** Only "AI & Agents → Foundation Models" (Claude, Gemini) is designed with content.
  *  All other groups/tags are drafts built from tools named elsewhere on the page. */
@@ -311,11 +309,12 @@ export const insights = {
   title: 'Insights Written by the Engineers Behind Our AI',
   text: 'Every project teaches us something new. Here our engineers share honest lessons, real results and practical ideas from building AI for growing businesses.',
   cta: 'Read Article',
+  /** Add `href` to an item once its article is published; the button appears then. */
   items: [
     { category: 'ERP & Operations', title: 'ERP Permission', text: 'Manage user roles and access with the right of control', image: 'blog-erp', accent: '#3b5bdb' },
     { category: 'Integration', title: 'TallyPrime Sync', text: 'Keep your business and accounting data in sync', image: 'blog-tally', accent: '#e03131' },
     { category: 'Integration', title: 'AI Photo Grading', text: 'Use AI to speed up review workflows with consistent, high quality checks.', image: 'blog-photo', accent: '#7048e8' },
-  ],
+  ] as { category: string; title: string; text: string; image: string; accent: string; href?: string }[],
 };
 
 export const ctaBand = {

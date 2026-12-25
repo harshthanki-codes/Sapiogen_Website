@@ -9,7 +9,7 @@ import { techStack } from '../../data/home';
     <div data-tabs>
       <div class="tech__tabs" role="tablist" aria-label="Technology categories">
         {techStack.tabs.map((t, i) => (
-          <button role="tab" id={`tech-tab-${t.id}`} aria-controls={`tech-panel-${t.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} class="tech__tab">{t.label}</button>
+          <button type="button" role="tab" id={`tech-tab-${t.id}`} aria-controls={`tech-panel-${t.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} class="tech__tab">{t.label}</button>
         ))}
       </div>
       {techStack.tabs.map((t, i) => (
@@ -37,14 +37,9 @@ import { techStack } from '../../data/home';
   </div>
 </section>
 
-<script>
-  import { initAllTabs } from '../../scripts/tabs';
-  initAllTabs();
-</script>
-
 <style>
   .tech { background: var(--g-tech); color: #fff; }
-  .tech__title { text-align: center; max-width: 24ch; margin-inline: auto; }
+  .tech__title { text-align: center; max-width: 26ch; margin-inline: auto; }
   .tech__tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 10px; margin: clamp(24px, 3vw, 40px) auto clamp(32px, 4.4vw, 64px); }
   .tech__tab { background: #fff; color: #111; border-radius: var(--r-xs); padding: 8px 14px; font-size: clamp(13px, 1.25vw, 17px); font-weight: 500; min-height: 40px; box-shadow: 0 1px 0 #0001; transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease); }
   .tech__tab:hover { background: #eef2ff; }
@@ -52,7 +47,7 @@ import { techStack } from '../../data/home';
   .tech__panel { display: grid; gap: 28px; }
   .tech__lead { display: grid; gap: 14px; }
   .tech__lead-title { font-size: clamp(26px, 2.9vw, 38px); line-height: 1.2; font-weight: 600; max-width: 16ch; }
-  .tech__lead p { font-size: clamp(14px, 1.25vw, 16px); color: rgba(255,255,255,.88); max-width: 30em; }
+  .tech__lead p { font-size: clamp(15px, 1.25vw, 16px); max-width: 30em; }
   .tech__group { border-top: 1px solid rgba(255,255,255,.55); }
   .tech__group:last-child { border-bottom: 1px solid rgba(255,255,255,.55); }
   .tech__group summary { display: flex; align-items: center; gap: 10px; padding: 14px 0; cursor: pointer; list-style: none; font-size: clamp(16px, 1.55vw, 20px); min-height: 48px; }

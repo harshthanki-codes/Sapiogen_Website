@@ -5,7 +5,7 @@ import Media from '../ui/Media.astro';
 import SectionHeading from '../ui/SectionHeading.astro';
 import { industries } from '../../data/home';
 import { CONTACT_HREF } from '../../data/site';
-const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+import { slug } from '../../lib/slug';
 ---
 <section id="industries" class="ind on-dark section" aria-labelledby="industries-title">
   <div class="container">
@@ -16,7 +16,7 @@ const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-');
       </div>
       <div class="ind__list" role="tablist" aria-orientation="vertical" aria-label="Industries">
         {industries.items.map((it, i) => (
-          <button role="tab" id={`ind-tab-${slug(it.name)}`} aria-controls={`ind-panel-${slug(it.name)}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} class="ind__tab">{it.name}</button>
+          <button role="tab" id={`ind-tab-${slug(it.name)}`} aria-controls={`ind-panel-${slug(it.name)}`} type="button" aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} class="ind__tab">{it.name}</button>
         ))}
       </div>
       <div class="ind__panels">
@@ -31,11 +31,6 @@ const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-');
   </div>
 </section>
 
-<script>
-  import { initAllTabs } from '../../scripts/tabs';
-  initAllTabs();
-</script>
-
 <style>
   .ind { padding-block: clamp(56px, 7vw, 96px); }
   @media (min-width: 1024px) {
@@ -47,7 +42,7 @@ const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-');
   .ind__panels { grid-area: panel; }
   .ind__tab { font-size: 14px; padding: 8px 12px; border-radius: var(--r-xs); background: #1d1d1f; color: #fff; min-height: 36px; transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease); }
   .ind__tab[aria-selected='true'] { background: #fff; color: #000; }
-  .ind__panel { display: grid; gap: 20px; justify-items: start; font-size: clamp(15px, 1.2vw, 16px); line-height: 1.6; color: rgba(255,255,255,.88); }
+  .ind__panel { display: grid; gap: 20px; justify-items: start; font-size: 16px; line-height: 1.6; color: rgba(255,255,255,.88); }
   @media (min-width: 834px) {
     .ind__body { grid-template-columns: 0.9fr 1.15fr 0.95fr; grid-template-areas: 'media list panel'; gap: 28px 36px; align-items: start; }
     .ind__media { aspect-ratio: 1 / 1; }
@@ -59,6 +54,5 @@ const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-');
   @media (min-width: 1100px) {
     .ind__body { grid-template-columns: 0.85fr 1.15fr 0.9fr; gap: 36px 48px; }
     .ind__media { max-width: 360px; aspect-ratio: 1.05 / 1; }
-    .ind__panel { font-size: 15.5px; }
   }
 </style>

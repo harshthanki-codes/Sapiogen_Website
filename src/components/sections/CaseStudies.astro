@@ -19,7 +19,7 @@ const start = fanOrder.indexOf('cynix');
     <div data-tabs data-tabs-shared>
       <div class="cs__tabs" role="tablist" aria-label="Case studies">
         {items.map((c, i) => (
-          <button role="tab" id={`cs-tab-${c.id}`} aria-controls="cs-stage" aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} class="cs__tab">{c.tab}</button>
+          <button type="button" role="tab" id={`cs-tab-${c.id}`} aria-controls="cs-stage" aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} class="cs__tab">{c.tab}</button>
         ))}
       </div>
       <div id="cs-stage" class="cs__stage" role="tabpanel" aria-label="Selected case study" data-fan data-start={start}>
@@ -39,20 +39,13 @@ const start = fanOrder.indexOf('cynix');
               </dl>
             )}
             {c.image && <div class="cs-card__img"><Media name={c.image} alt="" tone="dark" widths={[400, 700]} sizes="(min-width: 834px) 30vw, 90vw" /></div>}
-            <Button href={CONTACT_HREF} variant="dark" size="sm" class="cs-card__cta">{c.cta}</Button>
+            <Button href={CONTACT_HREF} variant="dark" size="sm" class="cs-card__cta">{caseStudies.cta}<span class="sr-only">: {c.name}</span></Button>
           </article>
         ))}
       </div>
     </div>
   </div>
 </section>
-
-<script>
-  import { initAllTabs } from '../../scripts/tabs';
-  import { initAllFans } from '../../scripts/fan';
-  initAllTabs();
-  initAllFans();
-</script>
 
 <style>
   .cs { overflow-x: clip; }
@@ -71,11 +64,11 @@ const start = fanOrder.indexOf('cynix');
   .cs-card__head { display: flex; gap: 12px; align-items: center; }
   .cs-card :global(.cs-card__logo) { padding-right: 12px; border-right: 1px solid #0002; }
   .cs-card__name { font-size: clamp(18px, 1.8vw, 22px); font-weight: 600; line-height: 1.2; }
-  .cs-card__sector { font-size: 12.5px; color: var(--c-ink-muted); }
+  .cs-card__sector { font-size: 13px; color: var(--c-ink-muted); }
   .cs-card__p { font-size: var(--fs-body); line-height: 1.45; }
   .cs-card__stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   .cs-card__stats dt { font-size: clamp(20px, 2.2vw, 26px); font-weight: 600; letter-spacing: -0.01em; }
-  .cs-card__stats dd { margin: 0; font-size: 12.5px; color: #333; }
+  .cs-card__stats dd { margin: 0; font-size: 13px; color: #333; }
   .cs-card__img { border-radius: var(--r-sm); overflow: hidden; aspect-ratio: 16 / 7; }
   .cs-card :global(.cs-card__cta) { justify-self: start; }
   @media (min-width: 834px) {
@@ -83,12 +76,13 @@ const start = fanOrder.indexOf('cynix');
     .cs-card[data-pos='0'] { grid-column: 1 / -1; }
   }
   @media (min-width: 1100px) {
-    .cs__stage { display: block; position: relative; height: 740px; perspective: 1600px; }
-    .cs-card { position: absolute; top: 0; left: 50%; width: clamp(340px, 29vw, 400px); transition: transform 520ms var(--ease), opacity 520ms var(--ease); box-shadow: 0 30px 60px rgba(0,0,0,.45); }
-    .cs-card[data-pos='0'] { transform: translateX(-50%); z-index: 2; }
-    .cs-card[data-pos='-1'] { transform: translateX(calc(-50% - clamp(360px, 31vw, 440px))) translateY(40px) rotate(-10deg); z-index: 1; }
-    .cs-card[data-pos='1'] { transform: translateX(calc(-50% + clamp(360px, 31vw, 440px))) translateY(40px) rotate(10deg); z-index: 1; }
-    .cs-card[data-pos='hidden'] { display: grid; opacity: 0; transform: translateX(-50%) scale(.9); pointer-events: none; }
+    /* All cards share one grid cell, so the stage is always as tall as the tallest card. */
+    .cs__stage { grid-template-columns: 1fr; justify-items: center; align-items: start; padding-bottom: 72px; }
+    .cs-card, .cs-card[data-pos='0'] { grid-area: 1 / 1; width: clamp(340px, 29vw, 400px); transition: transform 520ms var(--ease), opacity 520ms var(--ease); box-shadow: 0 30px 60px rgba(0,0,0,.45); }
+    .cs-card[data-pos='0'] { z-index: 2; }
+    .cs-card[data-pos='-1'] { transform: translateX(calc(-1 * clamp(360px, 31vw, 440px))) translateY(40px) rotate(-10deg); z-index: 1; }
+    .cs-card[data-pos='1'] { transform: translateX(clamp(360px, 31vw, 440px)) translateY(40px) rotate(10deg); z-index: 1; }
+    .cs-card[data-pos='hidden'] { display: grid; opacity: 0; transform: scale(.9); pointer-events: none; }
     .cs-card__img { aspect-ratio: 16 / 7.4; }
   }
   @media (min-width: 1100px) and (prefers-reduced-motion: reduce) { .cs-card { transition: none; } }

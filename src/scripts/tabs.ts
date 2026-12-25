@@ -2,7 +2,8 @@
  * WAI-ARIA Tabs pattern for any `[data-tabs]` root.
  * Markup contract: one [role=tablist] containing [role=tab][aria-controls],
  * and matching [role=tabpanel] elements. Automatic activation, roving tabindex,
- * Arrow/Home/End keys. Emits `tabs:change` with { index } for linked widgets.
+ * Arrow/Home/End keys. Any link or URL hash pointing at a tab's id selects it
+ * (menus and footer deep-link this way). Emits `tabs:change` with { index } for linked widgets.
  */
 export function initTabs(root: HTMLElement) {
   if (root.dataset.tabsReady) return;
@@ -40,8 +41,17 @@ export function initTabs(root: HTMLElement) {
     });
   });
 
-  // Expose for linked controls (e.g. carousel arrows).
-  (root as HTMLElement & { selectTab?: (i: number) => void }).selectTab = (i: number) => select(i);
+  const selectHash = (hash: string) => {
+    const i = tabs.findIndex((t) => `#${t.id}` === hash);
+    if (i >= 0) select(i);
+  };
+  // Clicks are handled as well as hashchange: re-clicking the current hash fires no hashchange.
+  document.addEventListener('click', (e) => {
+    const link = (e.target as Element).closest?.<HTMLAnchorElement>('a[href*="#"]');
+    if (link && link.pathname === location.pathname) selectHash(link.hash);
+  });
+  window.addEventListener('hashchange', () => selectHash(location.hash));
+  selectHash(location.hash);
 }
 
 export function initAllTabs() {

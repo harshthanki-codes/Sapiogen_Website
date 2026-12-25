@@ -10,3 +10,5 @@ Inline SVGs, inlined at build time by `src/lib/icons.ts` (no icon library ships 
 
 Lucide glyphs stand in for the Figma service icons, which are low-resolution bitmaps in the source file
 (same shapes: compass, brain, code, message, cog, plug, cloud, database).
+
+The source files carry C2PA provenance metadata; `src/lib/icons.ts` leaves it out of the page markup.

@@ -3,7 +3,9 @@
  * - Desktop mega menus: disclosure buttons (aria-expanded), open on click or hover
  *   (fine pointers only), close on Escape, outside click, or focus leaving the header.
  * - Mobile/tablet panel: toggle button, focus moves into the panel, Tab is trapped,
- *   Escape / link click / resize to desktop closes it, page scroll is locked.
+ *   Escape / link click / resize to desktop closes it, page scroll is locked and the
+ *   rest of the page is inert.
+ * - The header is fixed; `data-stuck` gives it a solid background once the page scrolls.
  */
 const DESKTOP = window.matchMedia('(min-width: 1100px)');
 const HOVER = window.matchMedia('(hover: hover) and (pointer: fine)');
@@ -11,6 +13,10 @@ const HOVER = window.matchMedia('(hover: hover) and (pointer: fine)');
 export function initMenu(header: HTMLElement) {
   if (header.dataset.menuReady) return;
   header.dataset.menuReady = 'true';
+
+  const onScroll = () => header.toggleAttribute('data-stuck', window.scrollY > 24);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
 
   /* ---------- Mega menus ---------- */
   const triggers = Array.from(header.querySelectorAll<HTMLButtonElement>('[data-mega-trigger]'));
@@ -42,16 +48,18 @@ export function initMenu(header: HTMLElement) {
       isOpen ? closeAll() : open(t);
     });
     const item = t.closest('[data-mega-item]') as HTMLElement | null;
+    // The panel is a child of the item, so moving from trigger to panel keeps it open;
+    // the delay only has to bridge the gap between them.
     item?.addEventListener('pointerenter', () => {
       if (!HOVER.matches) return;
       clearTimeout(closeTimer);
       if (t.getAttribute('aria-expanded') !== 'true') { open(t); hoverOpened = t; }
     });
-    item?.addEventListener('pointerleave', () => { if (HOVER.matches) closeTimer = window.setTimeout(() => closeAll(), 160); });
+    item?.addEventListener('pointerleave', () => { if (HOVER.matches) closeTimer = window.setTimeout(() => closeAll(), 300); });
   });
   header.querySelectorAll('[data-mega-panel] a').forEach((a) => a.addEventListener('click', () => closeAll()));
   document.addEventListener('click', (e) => { if (!header.contains(e.target as Node)) closeAll(); });
-  header.addEventListener('focusout', (e) => { if (!header.contains(e.relatedTarget as Node)) closeAll(); });
+  header.addEventListener('focusout', (e) => { if (e.relatedTarget && !header.contains(e.relatedTarget as Node)) closeAll(); });
   header.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape') return;
     const openTrigger = triggers.find((t) => t.getAttribute('aria-expanded') === 'true');
@@ -71,6 +79,7 @@ export function initMenu(header: HTMLElement) {
     toggle.setAttribute('aria-expanded', String(on));
     panel.hidden = !on;
     document.body.classList.toggle('is-locked', on);
+    document.querySelectorAll<HTMLElement>('main, footer').forEach((el) => { el.inert = on; });
     if (on) focusables()[0]?.focus();
     else if (restoreFocus) toggle.focus();
   };

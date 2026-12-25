@@ -9,13 +9,13 @@ import { insights } from '../../data/home';
     <SectionHeading id="ins-title" title={insights.title} intro={insights.text} align="center" introWidth="44em" />
     <ul role="list" class="ins__grid">
       {insights.items.map((p) => (
-        <li class="post">
-          <article aria-labelledby={`post-${p.image}`}>
+        <li class="post" id={`post-${p.image}`}>
+          <article aria-labelledby={`post-${p.image}-title`}>
             <p class="post__cat"><span>{p.category}</span><span class="post__mark" style={`--accent:${p.accent}`} aria-hidden="true"></span></p>
             <div class="post__img"><Media name={p.image} alt="" tone="light" widths={[400, 700]} sizes="(min-width: 834px) 30vw, 90vw" /></div>
-            <h3 id={`post-${p.image}`} class="post__title">{p.title}</h3>
+            <h3 id={`post-${p.image}-title`} class="post__title">{p.title}</h3>
             <p class="post__text">{p.text}</p>
-            <Button href="#insights" variant="dark" size="sm" aria-label={`Read article: ${p.title}`}>{insights.cta}</Button>
+            {p.href && <Button href={p.href} variant="dark" size="sm" aria-label={`${insights.cta}: ${p.title}`}>{insights.cta}</Button>}
           </article>
         </li>
       ))}
@@ -29,10 +29,11 @@ import { insights } from '../../data/home';
   .ins__grid { display: grid; gap: 14px; margin-top: clamp(28px, 4vw, 56px); }
   .post { background: var(--c-cream); color: #111; border-radius: var(--r-sm); padding: 16px 16px 22px; text-align: center; }
   .post article { display: grid; gap: 12px; justify-items: center; }
-  .post__cat { width: 100%; display: flex; justify-content: space-between; align-items: center; font-size: 10.5px; font-weight: 600; text-transform: uppercase; }
+  .post__cat { width: 100%; display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 600; text-transform: uppercase; }
   .post__mark { width: 6px; height: 16px; border-left: 2px solid var(--accent); border-right: 2px solid var(--accent); }
   .post__img { width: 100%; aspect-ratio: 1.08; border-radius: var(--r-xs); overflow: hidden; }
+  .post:target { outline: 3px solid var(--c-focus); outline-offset: 3px; }
   .post__title { font-size: clamp(20px, 1.9vw, 26px); font-weight: 600; }
-  .post__text { font-size: 13.5px; color: #444; max-width: 26ch; }
+  .post__text { font-size: var(--fs-body); color: #444; max-width: 26ch; }
   @media (min-width: 834px) { .ins__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 </style>

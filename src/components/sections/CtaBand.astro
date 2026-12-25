@@ -16,11 +16,12 @@ import { CONTACT_HREF } from '../../data/site';
 <style>
   .ctab { position: relative; isolation: isolate; color: #fff; text-align: center; padding-block: clamp(56px, 7.5vw, 104px); overflow: hidden; background: #021133; }
   .ctab :global(.ctab__bg) { position: absolute; inset: 0; z-index: -1; }
-  /* Overlay keeps white copy at WCAG AA contrast over the brightest columns. */
-  .ctab::before { content: ''; position: absolute; inset: 0; z-index: -1; background: radial-gradient(60% 70% at 50% 50%, rgba(2, 14, 52, 0.68), rgba(2, 14, 52, 0.34)); }
+  /* ::after, not ::before: it must paint above the image. Keeps white copy at WCAG AA contrast over the brightest columns. */
+  .ctab::after { content: ''; position: absolute; inset: 0; z-index: -1; background: radial-gradient(70% 90% at 50% 50%, rgba(2, 14, 52, 0.8), rgba(2, 14, 52, 0.3)); }
+  @media (max-width: 833px) { .ctab::after { background: rgba(2, 14, 52, 0.76); } }
   .ctab__copy { display: grid; justify-items: center; gap: 16px; }
   .ctab__title { font-size: clamp(30px, 3.6vw, 48px); line-height: 1.12; font-weight: 600; max-width: 14em; }
-  .ctab__text { font-size: clamp(14px, 1.15vw, 15.8px); max-width: 38em; color: rgba(255,255,255,.92); }
+  .ctab__text { font-size: var(--fs-body); max-width: 38em; color: rgba(255,255,255,.92); }
   .ctab__copy :global(.btn) { margin-top: 10px; }
   @media (min-width: 1100px) { .ctab__title { max-width: 13em; } }
 </style>

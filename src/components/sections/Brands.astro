@@ -21,11 +21,11 @@ const names: Record<string, string> = {
   @media (min-width: 1024px) {
     .brands { min-height: 100dvh; display: flex; align-items: center; }
   }
-  .brands__title { text-align: center; max-width: 15ch; margin-inline: auto; }
+  .brands__title { text-align: center; max-width: 20ch; margin-inline: auto; }
   .brands__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 3.4vw, 48px) 20px; margin-top: clamp(36px, 5vw, 68px); align-items: center; }
   .brands__grid li { display: flex; justify-content: center; color: #222; }
-  .brands__grid :global(.brands__logo) { width: clamp(92px, 11vw, 138px); height: clamp(42px, 5vw, 64px); clip-path: inset(2px); }
-  .brands__grid :global(.brands__logo img) { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
+  .brands__grid :global(.brands__logo) { width: clamp(92px, 11vw, 138px); height: clamp(42px, 5vw, 64px); }
+  .brands__grid :global(.brands__logo img) { width: 100%; height: 100%; object-fit: contain; }
   .brands__grid li:last-child:nth-child(3n + 1) { grid-column: 2; }
   @media (min-width: 600px) {
     .brands__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }

@@ -15,9 +15,11 @@ import { ICONS } from '../../lib/icons';
 const raw = ICONS[`${set}/${name}`];
 if (!raw) throw new Error(`Icon not found: ${set}/${name}`);
 const a11y = label ? `role="img" aria-label="${label}"` : 'aria-hidden="true" focusable="false"';
-const svg = raw
-  .replace(/<title>.*?<\/title>/, '')
-  .replace(/\s(width|height|class|role)="[^"]*"/g, '')
-  .replace('<svg', `<svg ${a11y} width="${size}" height="${size}" class="icon ${className ?? ''}"${set === 'brand' ? ' fill="currentColor"' : ''}`);
+// Only the root tag is rewritten: child shapes such as <rect> need their own width/height.
+const svg = raw.replace(/<svg[^>]*>/, (tag) =>
+  tag
+    .replace(/\s(width|height|class|role)="[^"]*"/g, '')
+    .replace('<svg', `<svg ${a11y} width="${size}" height="${size}" class="${['icon', className].filter(Boolean).join(' ')}"${set === 'brand' ? ' fill="currentColor"' : ''}`),
+);
 ---
 <Fragment set:html={svg} />

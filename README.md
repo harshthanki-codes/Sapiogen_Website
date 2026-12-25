@@ -1,23 +1,15 @@
-# Sapiogen AI — Responsive Homepage
+# Sapiogen AI — Website
 
-A production-ready, static implementation of the **Sapiogen AI responsive homepage** Figma design,
-built with **Astro 7** and plain, token-driven CSS. Twenty sections, three designed breakpoints
-(390 / 834 / 1366), fluid behaviour from 320 px to 2560 px, and ~5 KB of client JavaScript in total (minified).
-
-| | |
-|---|---|
-| **Stack** | Astro 7 (static output), TypeScript, scoped CSS + design tokens, vanilla TS for interactivity |
-| **Runtime deps** | `astro`, `@astrojs/sitemap`, `@fontsource-variable/plus-jakarta-sans` |
-| **Lighthouse** (lab, local preview) | Mobile 99 / 100 / 100 / 100 · Desktop 100 / 100 / 100 / 100 |
-| **Accessibility** | 0 axe-core violations (WCAG 2.1 A/AA + best practice) at 390, 834, 1366 |
-| **Interaction tests** | 35 / 35 Playwright checks passing (mouse, keyboard, touch) |
+Static implementation of the **Sapiogen AI responsive homepage** Figma design, built with **Astro 7**
+and plain, token-driven CSS. Twenty sections, three designed breakpoints (390 / 834 / 1366), fluid
+from 320 px to 2560 px, and one ~6 KB client script. No backend, database, analytics or cookies.
 
 ---
 
 ## Quick start
 
 ```bash
-nvm use            # Node ≥ 20.3 (see .nvmrc)
+nvm use            # Node ≥ 22.23.4, required by Astro 7 (see .nvmrc)
 npm install
 npm run dev        # http://localhost:4321
 npm run build      # type-check (astro check) + static build → dist/
@@ -26,14 +18,19 @@ npm run preview    # serve the production build
 
 ## Deploy (Vercel, free Hobby plan)
 
-The project is a static Astro site; Vercel detects it with zero configuration.
+Production: https://sapiogen-website.vercel.app — a push to `main` redeploys it if the Vercel project
+is connected to this repository. Framework preset **Astro**, build command `npm run build`, output
+`dist`. Security headers live in `vercel.json`.
 
-1. Push this folder to a GitHub repository.
-2. In Vercel: **Add New → Project → Import** the repository.
-3. Framework preset: **Astro** (auto). Build command `npm run build`, output directory `dist`.
-4. Deploy. Update `site` in `astro.config.mjs` (and the `Sitemap:` line in `public/robots.txt`) to the final URL.
+Optional environment variables (neither is secret, see `.env.example`):
 
-CLI alternative: `npx vercel` then `npx vercel --prod`.
+| Variable | Effect |
+|---|---|
+| `PUBLIC_CONTACT_URL` | Where every consultation button goes: booking page, form or `mailto:`. Without it they scroll to the office addresses. **Set this before promoting the site**: there is otherwise no way to contact the company from the page. |
+| `SITE_URL` | Canonical origin. Only needed to override the production domain Vercel reports. |
+
+The CSP allows same-origin resources only. Adding analytics, an embedded form or a video means adding
+that host to `Content-Security-Policy` in `vercel.json`.
 
 ---
 
@@ -42,10 +39,11 @@ CLI alternative: `npx vercel` then `npx vercel --prod`.
 ```
 src/
 ├── pages/
-│   ├── index.astro            # Homepage: composes the 20 sections in design order + JSON-LD
-│   └── 404.astro              # Friendly page for routes outside this assignment's scope
+│   ├── index.astro            # Homepage: composes the sections in design order + JSON-LD
+│   ├── 404.astro              # Not-found page
+│   └── robots.txt.ts          # Generated so the sitemap URL follows `site`
 ├── layouts/
-│   └── BaseLayout.astro       # <html>/<head>: meta, OG, canonical, font + global CSS, skip link
+│   └── BaseLayout.astro       # <head>, skip link, header, <main>, footer, client script
 ├── components/
 │   ├── layout/                # Header (nav, mega menus, mobile panel), Footer, Logo
 │   ├── sections/              # One component per Figma section (Hero, Services, Industries …)
@@ -53,10 +51,12 @@ src/
 ├── data/
 │   ├── site.ts                # Navigation, mega-menu content, offices, footer links, CONTACT_HREF
 │   └── home.ts                # All homepage copy, typed; `draft: true` marks content not in Figma
-├── scripts/                   # Client behaviour (vanilla TS, bundled per page by Astro)
-│   ├── tabs.ts                # WAI-ARIA tabs (roving tabindex, arrows/Home/End)
+├── scripts/                   # Client behaviour (vanilla TS), bundled into one file
+│   ├── main.ts                # Entry: attaches the modules below to data-attributes
+│   ├── tabs.ts                # WAI-ARIA tabs (roving tabindex, arrows/Home/End, #tab-id deep links)
 │   ├── accordion.ts           # Disclosure accordion (single-open option)
 │   ├── fan.ts                 # "Fan" carousel state machine (case studies, testimonials)
+│   ├── scroller.ts            # Security cards: centred start, prev/next buttons
 │   └── menu.ts                # Mega menus + mobile panel (focus trap, Esc, scroll lock)
 ├── lib/
 │   ├── icons.ts               # Build-time SVG registry (inlined; no icon library shipped)
@@ -68,19 +68,20 @@ src/
 └── assets/                    # Images processed by astro:assets (AVIF + WebP, responsive srcset)
     ├── photos/  brands/  certs/
 docs/DESIGN_AUDIT.md           # Section-by-section analysis of the Figma file + defects found
-qa/                            # Visual, interaction, accessibility and overflow test scripts
+tests/                         # Playwright: interactions, accessibility, contrast, links, SEO, CSP
 ```
 
 ### Key decisions
 
 - **Static first, islands of behaviour, no framework runtime.** Every section is server-rendered HTML.
-  Interactivity is four small TypeScript modules attached with `<script>` tags; Astro bundles and
-  de-duplicates them. No React/Vue — none of the interactions needed component state on the client.
+  Interactivity is five small TypeScript modules behind one entry file. It is never inlined, so the
+  CSP can use `script-src 'self'`. No React/Vue — none of the interactions needed component state on the client.
 - **Content as data.** All copy lives in typed modules (`src/data`). Sections are pure presentation, so
   a CMS can replace the data layer later without touching markup.
 - **Design tokens + client type guide.** The Figma typography guide defines 7 roles at 3 breakpoints.
-  `tokens.css` turns each into two-segment `clamp()` values (390→834, 834→1366) that land exactly on
-  the guide's numbers at each frame and interpolate between them.
+  `tokens.css` turns each into a two-segment fluid value (390→834, 834→1366) through the guide's sizes;
+  a test asserts this. Two values deviate on purpose: the desktop hero line-height (1.14, guide 1.43)
+  and the desktop hero button label (18 px, guide 25.3 px).
 - **One `Media` component for every image.** It resolves `src/assets/photos/<name>` and renders an
   optimised `<picture>` (AVIF + WebP, width-capped srcset, lazy by default, `fetchpriority=high` for the
   hero LCP image). If an asset is missing it renders a same-sized tonal placeholder — layout and CLS are
@@ -95,7 +96,7 @@ Mobile-first CSS, with layout changes taken from the three Figma frames rather t
 breakpoints: `600px` (logo grid, card rows), `834px` (tablet frame), `1100px` (full desktop nav and
 desktop-only patterns such as the horizontal rules accordion and fan carousels). Containers cap at
 1366 px with a fluid gutter (`clamp(16px, 4.5vw, 62px)`); full-bleed sections (hero, CTA band, gradients)
-extend edge-to-edge. Verified with no horizontal overflow at 16 widths from 320 to 2560 px.
+extend edge-to-edge. A test checks 15 widths from 320 to 2560 px for horizontal overflow.
 
 | Section | Desktop (≥1100) | Tablet (834) | Mobile (390) |
 |---|---|---|---|
@@ -109,24 +110,18 @@ extend edge-to-edge. Verified with no horizontal overflow at 16 widths from 320 
 
 ### Interactions (all keyboard- and touch-operable)
 
-Mega menus (click/hover, Esc, outside click, focus-out), mobile menu (focus trap, Esc, scroll lock,
+Fixed header, mega menus (click/hover, Esc, outside click, focus-out), mobile menu (focus trap, Esc, scroll lock,
 auto-close on link/resize), service/industry/case-study/tech/why-us tabs (WAI-ARIA tabs), five-rules
 accordion (one always open), tech groups + FAQ (native exclusive accordions), testimonial carousel
-(prev/next + live region), security scroller (keyboard-focusable region). Visible focus rings
+(prev/next + live region), security scroller (arrows, keyboard-focusable region). Visible focus rings
 everywhere; `prefers-reduced-motion` disables transitions.
 
 ### Performance
 
-Measured with Lighthouse (headless Chrome, local `astro preview`, no CDN/compression — real hosting
-will be equal or faster):
-
-| | Perf | A11y | BP | SEO | LCP | CLS | TBT | Initial weight |
-|---|---|---|---|---|---|---|---|---|
-| Mobile | 99 | 100 | 100 | 100 | 1.7 s | 0 | 80 ms | 177 KB |
-| Desktop | 100 | 100 | 100 | 100 | 0.4 s | 0 | 0 ms | 189 KB |
-
-Self-hosted variable font (`font-display: swap`), AVIF/WebP with responsive `srcset`, lazy loading
-below the fold, eager + high priority hero image, inlined small CSS, zero third-party requests.
+Self-hosted, preloaded variable font (`font-display: swap`), AVIF/WebP with responsive `srcset`, lazy
+loading below the fold, eager + high-priority hero image, zero third-party requests. Icons are inlined
+without the ~8 KB of C2PA metadata each source SVG carries (this once put 1.2 MB in the page); a test
+keeps the HTML under 250 KB.
 
 ---
 
@@ -134,7 +129,8 @@ below the fold, eager + high priority hero image, inlined small CSS, zero third-
 
 Figma access was **view-only** (no Inspect, no export). Real assets were captured from the file's
 *Assets and components* page at 200–1300 % canvas zoom and cropped/cleaned with
-`qa/capture/process.py` (hero stitched from four tiles at 1599 × 1032). They are faithful but not
+a script (hero stitched from four tiles at 1599 × 1032); capture borders have since been cropped off.
+The Loggas, HIPAA and Hilson files still show capture damage. They are faithful but not
 original-resolution exports. **Replace them with Figma exports** when edit access is available —
 filenames are stable (`src/assets/photos/hero.jpg`, `src/assets/brands/dell.png`, …) so no code changes.
 
@@ -147,7 +143,7 @@ Built as designed except where noted. Full list in `docs/DESIGN_AUDIT.md`.
   Services, Industries → Industries, Blog → Blogs; Outcome and How we work link to their sections.
   Company and Technology Partners menus have no trigger in the design and are not wired.
 - **Typography.** Desktop hero headline (58.3 px SemiBold) is smaller than section headings (66.7 px
-  Bold); desktop values look scaled by ~0.833. Implemented exactly as the guide; recommend review.
+  Bold); desktop values look scaled by ~0.833. Implemented as the guide says; recommend review.
 - **Unreadable text.** Desktop Industries description is ~9–10 px in Figma; implemented at body size.
 - **Copy fixed (unambiguous typos):** imapct, Counsulting, Entertainmen, packinga, costeffective,
   Austraila, Insustries, Artifical, worlwide, Suit 3810, Spaiogen, TellyPrime, "Use Ai speed up",
@@ -156,28 +152,34 @@ Built as designed except where noted. Full list in `docs/DESIGN_AUDIT.md`.
 - **Duplicated subtitle** under the Security heading (repeats the heading) — omitted.
 - **Placeholder testimonials** — same person ×3, "Recent graduate, Marketing at Sapiogen". Reproduced and
   flagged; replace with real client quotes.
-- **No contact form exists in the design.** Every consultation CTA points to one constant
-  (`CONTACT_HREF` in `src/data/site.ts`, currently the offices/contact block). Swap for a form or
-  booking URL in one place.
+- **No contact form, email or phone number exists in the design.** Every consultation CTA uses
+  `CONTACT_HREF` (`src/data/site.ts`), set by `PUBLIC_CONTACT_URL`.
+- **Links without a destination are not rendered.** The design lists pages that don't exist (Careers,
+  Our Team, CSR, Awards, Whitepapers, Guides, News, Events, Privacy Policy, Terms) and social icons
+  without profile URLs. They are kept in `src/data/site.ts` without an `href`; add one and the link
+  appears. Same for "Read Article" in `src/data/home.ts`.
+- **Button labels that promised missing pages** now say where they go: "View … Case Study" → "Ask About
+  This Project", "Explore this Service" → "Discuss this Service", "Know more" → "Discuss Your Project",
+  "See How SAPTAL Works" → "Ask About SAPTAL".
 - **Content that exists only for one state** (other service tabs, 13 industries, rules 01–04, three
   case studies, tech groups, why-us 1/2/4, FAQ answers 2–10) is marked `draft: true` in
   `src/data/home.ts`. Drafts reuse statements made elsewhere on the page; no metrics were invented.
   Missing case studies show a holding card without figures. FAQ structured data includes only the
   approved answer.
-- **Accessibility adjustments:** star-rating colour darkened (#c48a12 → #8f5f00) for 4.5:1 contrast;
-  overlay added to the CTA band so white copy stays readable over the brightest columns.
+- **Accessibility adjustments:** star-rating colour darkened (#c48a12 → #8f5f00), technology gradient
+  deepened, scrims over the CTA band, promo cards and open rule card, unselected "Why us" numerals
+  lightened. A test measures the painted pixels behind white text at all three frames.
 
 ## Quality checks
 
 ```bash
-npm run check                                   # astro check: 0 errors, 0 warnings
-npm run build && npm run preview &              # then, with Python + Playwright:
-python3 qa/interactions.py                      # 35 interaction assertions
-python3 qa/a11y.py                              # axe-core at 390/834/1366
-python3 qa/overflow.py http://localhost:4321/ 320,390,834,1366,1920,2560
-python3 qa/shoot.py                             # full-page screenshots → qa/screens/
-npx lighthouse http://localhost:4321/ --preset=desktop
+npm run build                       # astro check + static build
+npx playwright install chromium     # once
+npm test                            # runs against dist/
 ```
+
+To reuse an installed Chromium instead, set `PW_EXECUTABLE` to its path. CI
+(`.github/workflows/ci.yml`) runs the same steps on pull requests and pushes to `main`.
 
 ## Known limitations & next steps
 
@@ -185,9 +187,12 @@ npx lighthouse http://localhost:4321/ --preset=desktop
   low-resolution in the source file itself.
 - Exact spacing/colour values were measured visually (no Inspect access); vertical rhythm on desktop is
   ~10 % tighter than the Figma frame (17.8k vs 19.8k px page height).
-- Footer/legal routes other than in-page anchors are planned pages (404 until built). Social URLs are
-  placeholders.
-- `npm audit` reports a moderate advisory in `css-what` via Astro's build-time `svgo`; nothing from it
-  ships to the browser.
-- Next: CMS for `src/data`, contact form/booking integration, analytics with consent, original assets,
-  visual-regression tests in CI.
+- **Needs client confirmation before launch:** testimonials (one placeholder person ×3), the
+  "4.6/5 Powered by Clutch" badge, the seven certification logos, partner claims, the Noida postcode and
+  everything marked `draft: true`.
+- A privacy policy and terms are missing.
+- `npm audit` reports advisories in `css-select`/`css-what`/`domutils` via Astro's build-time `svgo`.
+  They only process this repo's own files during the build; nothing from them ships to the browser. The
+  suggested "fix" downgrades Astro by two major versions, so wait for an upstream release.
+- Next: contact destination, legal pages, original assets, article and case-study pages, then a CMS for
+  `src/data` if non-developers will edit it.
